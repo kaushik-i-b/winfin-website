@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Arrow, Container } from "./ui";
 import { mail, site } from "@/lib/site";
 
-/** The pilot enquiry call to action. Its main button opens an email to support@oppuna.com. */
+/** The pilot enquiry call to action. Its main button opens an email to sales@winfintechnologies.com. */
 export function PilotEnquiry({ id, className = "pb-20 sm:pb-28" }: { id: string; className?: string }) {
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className={className}>

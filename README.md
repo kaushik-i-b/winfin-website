@@ -2,7 +2,7 @@
 
 Website for Winfin Technologies. **Saakshi** (AI call review for lending and collections, in development) is the flagship and the focus of the homepage. **Oppuna** appears under "More from Winfin".
 
-The main conversion goal is a Saakshi pilot enquiry. Every "Discuss a pilot" action leads to the `#pilot-enquiry` section on the homepage, whose main button is `mailto:support@oppuna.com?subject=Saakshi%20pilot%20enquiry`.
+The main conversion goal is a Saakshi pilot enquiry. Every "Discuss a pilot" action leads to the `#pilot-enquiry` section on the homepage, whose main button is `mailto:sales@winfintechnologies.com?subject=Saakshi%20pilot%20enquiry`.
 
 Built with Next.js 16 (App Router), TypeScript and Tailwind CSS 4. No other runtime dependencies.
 
@@ -32,7 +32,7 @@ The site is a fully static export (`output: "export"`). `npm run build` writes i
 
 ### Contact form behaviour
 
-- **No endpoint set:** the form shows a notice and its button opens the visitor's email app with their message pre-filled to `support@oppuna.com`. No submissions are lost silently.
+- **No endpoint set:** the form shows a notice and its button opens the visitor's email app with their message pre-filled to `sales@winfintechnologies.com`. No submissions are lost silently.
 - **Endpoint set:** client-side validation, a loading state, a success confirmation, and an email fallback if delivery fails. A hidden honeypot field filters basic spam. The JSON sent is `{ _subject, name, email, organisation, topic, message, submittedAt }`.
 
 The email links on the Contact page (Saakshi pilot, software project, general) are plain `mailto:` links and need no setup.

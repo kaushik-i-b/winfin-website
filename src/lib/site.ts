@@ -9,7 +9,7 @@ export const site = {
     "Winfin Technologies is an India-based AI and software company developing Saakshi, an AI call-review product for lenders, NBFCs and collection agencies, and Oppuna, a private on-device wellness companion.",
   /** Production origin, without a trailing slash. NEXT_PUBLIC_SITE_URL overrides it. */
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://winfintechnologies.com").replace(/\/+$/, ""),
-  email: "support@oppuna.com",
+  email: "sales@winfintechnologies.com",
   location: "India",
 } as const;
 

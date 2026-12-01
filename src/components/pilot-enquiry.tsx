@@ -38,6 +38,10 @@ export function PilotEnquiry({ id, className = "pb-20 sm:pb-28" }: { id: string;
               or write to{" "}
               <a href={mail.saakshi} className="font-medium text-white underline decoration-on-navy/50 underline-offset-4 hover:decoration-white">
                 {site.email}
+              </a>{" "}
+              or call{" "}
+              <a href={`tel:${site.phoneHref}`} className="whitespace-nowrap font-medium text-white underline decoration-on-navy/50 underline-offset-4 hover:decoration-white">
+                {site.phone}
               </a>
             </p>
           </div>

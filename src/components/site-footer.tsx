@@ -47,6 +47,11 @@ export function SiteFooter() {
               </a>
             </li>
             <li>
+              <a href={`tel:${site.phoneHref}`} className="whitespace-nowrap text-on-navy transition-colors hover:text-white">
+                {site.phone}
+              </a>
+            </li>
+            <li>
               <a href={mail.saakshi} className="text-on-navy transition-colors hover:text-white">
                 Saakshi pilot enquiry
               </a>

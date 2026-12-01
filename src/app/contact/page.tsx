@@ -50,6 +50,10 @@ export default function ContactPage() {
             Write to us at{" "}
             <a href={mail.general} className="text-ink underline decoration-accent/40 underline-offset-4 hover:text-accent">
               {site.email}
+            </a>
+            , call{" "}
+            <a href={`tel:${site.phoneHref}`} className="whitespace-nowrap text-ink underline decoration-accent/40 underline-offset-4 hover:text-accent">
+              {site.phone}
             </a>{" "}
             or use the form below. Choose the option closest to your enquiry
             so it reaches the right people.
@@ -97,6 +101,12 @@ export default function ContactPage() {
                 <dt className="text-sm text-subtle">Email</dt>
                 <dd className="mt-1">
                   <a href={mail.general} className="hover:text-accent">{site.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-sm text-subtle">Phone</dt>
+                <dd className="mt-1">
+                  <a href={`tel:${site.phoneHref}`} className="hover:text-accent">{site.phone}</a>
                 </dd>
               </div>
               <div>

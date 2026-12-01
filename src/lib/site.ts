@@ -10,6 +10,10 @@ export const site = {
   /** Production origin, without a trailing slash. NEXT_PUBLIC_SITE_URL overrides it. */
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://winfintechnologies.com").replace(/\/+$/, ""),
   email: "sales@winfintechnologies.com",
+  /** Shown to visitors. */
+  phone: "+91 88676 33148",
+  /** For tel: links and structured data (E.164). */
+  phoneHref: "+918867633148",
   location: "India",
 } as const;
 

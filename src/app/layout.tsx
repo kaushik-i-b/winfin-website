@@ -76,6 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 url: absoluteUrl("/"),
                 logo: absoluteUrl("/logo.png"),
                 email: site.email,
+                telephone: site.phoneHref,
                 description: site.description,
                 address: { "@type": "PostalAddress", addressCountry: "IN" },
               },

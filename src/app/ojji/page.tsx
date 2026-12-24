@@ -4,7 +4,7 @@ import { CapabilitySection, EnquiryBand, ProductHeader } from "@/components/prod
 import { ProductShot } from "@/components/product-shot";
 import { ServiceConversation } from "@/components/ojji/service-conversation";
 import { SpeechArchitecture } from "@/components/ojji/speech-architecture";
-import { StyleComparison } from "@/components/ojji/style-comparison";
+import { LanguageExamples } from "@/components/ojji/language-examples";
 import { TechCapabilities } from "@/components/ojji/tech-capabilities";
 import { SentencePath } from "@/components/sentence-path";
 import { ButtonLink, Ledger, Section, SectionHead } from "@/components/ui";
@@ -63,10 +63,10 @@ export default function OjjiPage() {
       </ProductHeader>
       <Section id="style" labelledBy="style-heading">
         <SectionHead id="style-heading" title="Beyond Translation. Real Conversations.">
-          <p>A sentence can be correct in Kannada or Hindi and still sound like nobody you know. Ojji is designed around the way people speak on the phone.</p>
+          <p>People say “dedh lakh”, change their mind halfway and mix two languages in one breath. Ojji understands what they mean, not just the words.</p>
         </SectionHead>
-        <div className="mt-8"><StyleComparison /></div>
-        <p className="mt-3 text-sm text-muted">We wrote these lines to show our design intent. “Conventional” describes a style, not a named product.</p>
+        <div className="mt-8"><LanguageExamples /></div>
+<p className="mt-6 max-w-[78ch] text-sm leading-relaxed text-muted">Every “Ojji understood” result came from Ojji’s own engine, reading these sentences as text. Real voices and accents on live calls are still to be tested. We wrote the replies to show the intended style; “conventional” isn’t a named product.</p>
       </Section>
       <Section id="conversation" tone="surface" labelledBy="conversation-heading">
         <SectionHead id="conversation-heading" title="An upset customer, a missing payment, one call.">

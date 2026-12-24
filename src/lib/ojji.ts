@@ -6,10 +6,41 @@ import type { CapabilityStatus } from "./status";
  * 2026). Don't raise a status without evidence there.
  */
 
+/* ------------------------------------------------ understanding */
+
+/** Square brackets in `say` mark the words that carry the meaning. */
+export type Heard = { say: string; en?: string; understood: [label: string, value: string][]; why: string };
+
+/**
+ * The `understood` values were produced by Ojji's own engine (`understand()` in
+ * packages/conversation-engine) from these sentences as text, on 25 December
+ * 2026. Re-run it before changing a sentence. "Evening" is stored as 6 pm.
+ */
+export const heard: Record<"kn" | "hi" | "en", Heard[]> = {
+  kn: [
+    { say: "[ಒಂದೂವರೆ ಲಕ್ಷ] ಬೇಕಿತ್ತು, ಮಗಳ [ಮದುವೆ] ಇದೆ", en: "I need one and a half lakh, it’s my daughter’s wedding", understood: [["Loan amount", "₹1,50,000"], ["Purpose", "Wedding"]], why: "“ಒಂದೂವರೆ” is one and a half." },
+    { say: "ಐದು ಲಕ್ಷ [ಅಲ್ಲ], [ಹದಿನೈದು ಲಕ್ಷ] ಬೇಕಿತ್ತು", en: "Not five lakh, I need fifteen lakh", understood: [["Loan amount", "₹15,00,000"], ["Noted as", "A correction"]], why: "The customer changed the figure mid-sentence. The second one counts." },
+    { say: "[ಈಗ ಆಗಲ್ಲ], [ನಾಳೆ ಸಂಜೆ] call ಮಾಡಿ", en: "Not possible now, call tomorrow evening", understood: [["Right now", "Busy"], ["Call back", "Tomorrow evening"]], why: "Not a refusal. The customer wants a better time." },
+    { say: "[ಬಡ್ಡಿ ಜಾಸ್ತಿ ಆಯ್ತು], ಬೇರೆ ಬ್ಯಾಂಕ್ [10.5%] ಕೊಡ್ತಾ ಇದೆ", en: "The interest is too much, another bank is giving 10.5%", understood: [["Concern", "Rate is too high"], ["Other bank’s rate", "10.5%"]], why: "One sentence, two facts: an objection and a competing offer." },
+  ],
+  hi: [
+    { say: "[डेढ़ लाख] चाहिए था, बेटी की [शादी] है", en: "I need one and a half lakh, it’s my daughter’s wedding", understood: [["Loan amount", "₹1,50,000"], ["Purpose", "Wedding"]], why: "“डेढ़” is one and a half, in a single word." },
+    { say: "ढाई लाख... [नहीं नहीं], [साढ़े तीन लाख] चाहिए", en: "Two and a half lakh... no no, I need three and a half lakh", understood: [["Loan amount", "₹3,50,000"], ["Noted as", "A correction"]], why: "The customer changed the figure mid-sentence. The second one counts." },
+    { say: "[अभी नहीं], [कल शाम] को फोन करना", en: "Not now, call me tomorrow evening", understood: [["Right now", "Busy"], ["Call back", "Tomorrow evening"]], why: "Not a refusal. The customer wants a better time." },
+    { say: "[rate ज़्यादा है], दूसरा बैंक [10.5%] दे रहा है", en: "The rate is high, another bank is giving 10.5%", understood: [["Concern", "Rate is too high"], ["Other bank’s rate", "10.5%"]], why: "One sentence, two facts: an objection and a competing offer." },
+  ],
+  en: [
+    { say: "I want [one and a half lakh], it’s for my daughter’s [wedding]", understood: [["Loan amount", "₹1,50,000"], ["Purpose", "Wedding"]], why: "Indian English counts in lakh and crore." },
+    { say: "Five lakh, [no no], actually [fifteen lakh]", understood: [["Loan amount", "₹15,00,000"], ["Noted as", "A correction"]], why: "The customer changed the figure mid-sentence. The second one counts." },
+    { say: "Not now yaar, [I’m driving]. Call me [tomorrow evening]", understood: [["Right now", "Busy"], ["Call back", "Tomorrow evening"]], why: "Not a refusal. The customer wants a better time." },
+    { say: "Your [rate is too high], other bank is offering me [10.5%]", understood: [["Concern", "Rate is too high"], ["Other bank’s rate", "10.5%"]], why: "One sentence, two facts: an objection and a competing offer." },
+  ],
+};
+
 /* ------------------------------------------------ conversational style */
 
-export type StylePair = { intent: string; conventional: string; ojji: string };
-export type StyleExample = { code: "kn" | "hi" | "en"; name: string; native: string; pairs: StylePair[]; note: string };
+export type StylePair = { conventional: string; ojji: string };
+export type StyleExample = { code: "kn" | "hi" | "en"; name: string; native: string; pairs: StylePair[] };
 
 export const styleExamples: StyleExample[] = [
   {
@@ -17,29 +48,26 @@ export const styleExamples: StyleExample[] = [
     name: "Kannada",
     native: "ಕನ್ನಡ",
     pairs: [
-      { intent: "Checking a payment", conventional: "ಕ್ಷಮಿಸಿ ಸರ್, ನಿಮ್ಮ payment status ಮತ್ತೊಮ್ಮೆ ಪರಿಶೀಲಿಸುತ್ತೇನೆ.", ojji: "ಒಂದು ನಿಮಿಷ ಸರ್, ಇನ್ನೊಂದು ಸಲ check ಮಾಡ್ತೀನಿ." },
-      { intent: "Asking when they can pay", conventional: "ನೀವು ಯಾವಾಗ ಪಾವತಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತದೆ?", ojji: "ಸರ್, ಯಾವಾಗ payment ಮಾಡೋಕೆ ಆಗುತ್ತೆ?" },
+      { conventional: "ಕ್ಷಮಿಸಿ ಸರ್, ನಿಮ್ಮ payment status ಮತ್ತೊಮ್ಮೆ ಪರಿಶೀಲಿಸುತ್ತೇನೆ.", ojji: "ಒಂದು ನಿಮಿಷ ಸರ್, ಇನ್ನೊಂದು ಸಲ check ಮಾಡ್ತೀನಿ." },
+      { conventional: "ನೀವು ಯಾವಾಗ ಪಾವತಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತದೆ?", ojji: "ಸರ್, ಯಾವಾಗ payment ಮಾಡೋಕೆ ಆಗುತ್ತೆ?" },
     ],
-    note: "Written Kannada uses full verb endings. On the phone, people shorten them and keep words like “check” and “payment” in English.",
   },
   {
     code: "hi",
     name: "Hindi",
     native: "हिन्दी",
     pairs: [
-      { intent: "Checking a payment", conventional: "क्षमा कीजिए, मैं आपकी भुगतान स्थिति की पुनः जाँच करता हूँ।", ojji: "सॉरी सर, एक मिनट, payment status फिर से check करता हूँ।" },
-      { intent: "Asking if they have paid", conventional: "क्या आपने भुगतान कर दिया है?", ojji: "सर, payment हो गया आपका?" },
+      { conventional: "क्षमा कीजिए, मैं आपकी भुगतान स्थिति की पुनः जाँच करता हूँ।", ojji: "सॉरी सर, एक मिनट, payment status फिर से check करता हूँ।" },
+      { conventional: "क्या आपने भुगतान कर दिया है?", ojji: "सर, payment हो गया आपका?" },
     ],
-    note: "Formal Hindi says “भुगतान”. Most customers say “payment”, and a question often needs only a change in tone.",
   },
   {
     code: "en",
     name: "English",
     native: "English",
     pairs: [
-      { intent: "Checking a payment", conventional: "Apologies for the inconvenience. Please allow me to verify your payment status.", ojji: "Sorry about that, sir. Give me a moment, I’ll check your payment." },
+      { conventional: "Apologies for the inconvenience. Please allow me to verify your payment status.", ojji: "Sorry about that, sir. Give me a moment, I’ll check your payment." },
     ],
-    note: "The same courtesy, in the words a good branch officer would use.",
   },
 ];
 

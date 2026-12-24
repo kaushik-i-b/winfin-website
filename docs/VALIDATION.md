@@ -45,6 +45,7 @@ Lint, build and link check pass (42 pages). axe found no WCAG A or AA violations
 | --- | --- | --- |
 | Ojji conversation, calculators, policy checks, audit record, roles, data isolation | Code reviewed. All 399 tests passed on 24 December 2026, including database integration tests | Built / Implemented |
 | Ojji speech, language-model and phone providers | Adapters and contract tests only | Built, not yet live-tested |
+| Ojji understanding examples (12 sentences in three languages) | Run through the engine as text, 25 December 2026. All results shown match. Clock times spelled out in Kannada words are not parsed, so none is shown | Shown as engine output |
 | Ojji tone recognition, accent adaptation, own speech models | Not in the code. Self-hosted model slots are reserved and unimplemented (25 December 2026) | Planned |
 | Ojji live transfer, CRM and loan-system links, automatic deletion | Not in the code | Planned |
 | Saakshi, all features | No repository was available to check | Pilot scope or Planned |

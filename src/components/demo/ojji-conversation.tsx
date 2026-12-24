@@ -58,7 +58,7 @@ export function OjjiConversation() {
       </div>
 
       <div className="grid grid-cols-[minmax(0,1fr)] lg:min-h-[42rem] lg:grid-cols-[minmax(0,1fr)_17.5rem]">
-        <div ref={listRef} tabIndex={0} role="region" aria-label={`${c.name} transcript`} className="max-h-[36rem] overflow-y-auto lg:h-0 lg:max-h-none lg:min-h-full overscroll-contain p-4 outline-offset-[-3px] sm:p-6">
+        <div ref={listRef} tabIndex={0} role="region" aria-label={`${c.name} transcript`} className="max-h-[54rem] sm:max-h-[42rem] overflow-y-auto lg:h-0 lg:max-h-none lg:min-h-full overscroll-contain p-4 outline-offset-[-3px] sm:p-6">
           <ol className="space-y-4">
             {c.turns.map((t, i) => (
               <li key={`${c.code}-${i}`} className={t.who === "ojji" ? "max-w-[36rem] border-l-2 border-teal pl-4" : "ml-5 max-w-[34rem] sm:ml-14"}>

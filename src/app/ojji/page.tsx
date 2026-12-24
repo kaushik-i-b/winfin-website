@@ -105,8 +105,8 @@ export default function OjjiPage() {
         </div>
       </Section>
       <Section id="example" tone="surface" labelledBy="example-heading">
-        <SectionHead id="example-heading" title="What already runs: from first hello to a booked callback.">
-          <p>These five calls came from Ojji’s own conversation engine, running its test scenarios. Customers and lenders are fictional, and no phone call was made.</p>
+        <SectionHead id="example-heading" title="It understands the customer, line by line.">
+          <p>This already runs in simulation. We wrote the customers’ lines, and Ojji’s own engine did the rest, reading them as text. Customers and lenders are fictional, and no phone call was made.</p>
         </SectionHead>
         <div className="mt-8"><OjjiConversation /></div>
       </Section>

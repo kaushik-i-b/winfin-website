@@ -26,7 +26,7 @@ export default function DemosPage() {
         <TextLink href="/saakshi/" className="mt-3 text-accent">About Saakshi</TextLink>
       </Section>
       <Section id="ojji" tone="surface" labelledBy="d2">
-        <SectionHead id="d2" title="Ojji: read a loan conversation"><p>Five calls in five languages, produced by Ojji’s own engine in simulation. See the handover your team would receive.</p></SectionHead>
+        <SectionHead id="d2" title="Ojji: see what it understands"><p>Five calls in five languages. We wrote the customers’ lines, and Ojji’s own engine understood and answered them in simulation.</p></SectionHead>
         <div className="mt-8"><OjjiConversation /></div>
         <TextLink href="/ojji/" className="mt-3 text-accent">About Ojji</TextLink>
       </Section>

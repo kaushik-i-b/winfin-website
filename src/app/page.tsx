@@ -123,11 +123,11 @@ export default function Home() {
           <div>
             <p className="inline-flex items-center gap-2.5 font-display text-lg font-semibold"><Glyph id="ojji" />Ojji</p>
             <h2 id="ojji-heading" className="mt-3 font-display text-[1.75rem] font-medium leading-[1.2] tracking-[-0.012em] sm:text-[2.1rem]">{products.ojji.headline}</h2>
-            <p className="mt-4 max-w-[58ch] leading-relaxed text-muted">This conversation was produced by Ojji’s own engine in simulation. Choose a language to read the call and see what your team would receive.</p>
+            <p className="mt-4 max-w-[58ch] leading-relaxed text-muted">Customers rush, change the amount and argue about the rate. See what Ojji understood after every line. We wrote the customer’s words. The rest came from Ojji’s own engine, in simulation.</p>
             <dl className="mt-6 space-y-4 border-t border-line pt-5 text-[0.95rem]">
               <div><dt><CapabilityTag status="built" /></dt><dd className="mt-0.5 text-muted">Conversation, calculators, policy checks, call reports</dd></div>
               <div><dt><CapabilityTag status="unverified" /></dt><dd className="mt-0.5 text-muted">Speech, language-model and phone providers</dd></div>
-              <div><dt><CapabilityTag status="planned" /></dt><dd className="mt-0.5 text-muted">Live transfer, CRM and loan-system links</dd></div>
+              <div><dt><CapabilityTag status="planned" /></dt><dd className="mt-0.5 text-muted">Our own speech models, live transfer, CRM and loan-system links</dd></div>
             </dl>
             <TextLink href="/ojji/" className="mt-4 text-accent">Explore Ojji</TextLink>
           </div>

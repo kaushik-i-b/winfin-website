@@ -2,6 +2,9 @@ import type { Faq } from "@/components/faq";
 
 export const ojjiFaqs: Faq[] = [
   { q: "Is Ojji available now?", a: "Ojji is in development. It runs end to end in simulation, and live phone calls are the next thing to test. We are speaking with banks and NBFCs interested in an early pilot." },
+  { q: "Does Ojji use its own speech models?", a: "Not yet. The conversation engine, calculators and policy checks are our own. Speech recognition and voice connect to external services today, through interfaces built to be replaced. Self-hosted models of our own are the engineering direction." },
+  { q: "Which languages does Ojji support?", a: "Kannada, Hindi, English, Gujarati and Marathi run in simulation, including mixed speech. Quality on real calls, with real accents, still has to be measured." },
+  { q: "Will tone recognition be used to judge customers?", a: "No. It is planned as a cue for how to respond, such as slowing down or offering a person. It must not be used to assess creditworthiness, repayment capacity, honesty or eligibility." },
   { q: "Does Ojji tell customers they are speaking to an AI?", a: "Yes. It says so at the start of the call, in the customer’s language. That line is fixed wording and cannot be skipped or interrupted." },
   { q: "Can Ojji approve a loan?", a: "No. It gives indicative EMIs and a preliminary view of eligibility. The lender makes every credit decision." },
   { q: "What happens if a customer asks not to be called?", a: "Ojji ends the pitch, closes the call politely and adds the number to the opt-out list, which is checked before every later call." },

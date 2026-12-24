@@ -12,6 +12,7 @@ export type ProductStatus = keyof typeof productStatus;
 export const capabilityStatus = {
   built: { label: "Built", note: "In the code and covered by automated tests. Demonstrated in simulation, not yet on live customer traffic." },
   unverified: { label: "Built, not yet live-tested", note: "The code exists and passes contract tests, but has not been run against the real external service." },
+  partial: { label: "Partly built", note: "Some of it is built and tested. The line beside it says which part." },
   pilot: { label: "Pilot scope", note: "Proposed for first pilots. Confirmed with each pilot customer before work starts." },
   planned: { label: "Planned", note: "On the roadmap. Not built." },
 } as const;

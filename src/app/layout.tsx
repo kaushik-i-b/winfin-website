@@ -21,6 +21,11 @@ const plexSans = localFont({
 });
 const plexMono = localFont({ src: "../fonts/plex-mono-400.woff2", weight: "400", variable: "--font-plex-mono", display: "swap", preload: false });
 
+// Indian scripts, regular weight only to keep pages light. Each file downloads only on pages that show that script.
+const kannada = localFont({ weight: "400", display: "swap", preload: false, adjustFontFallback: false, src: "../fonts/noto-kannada.woff2", variable: "--font-kannada", declarations: [{ prop: "unicode-range", value: "U+0964-0965,U+0C80-0CF3,U+200C-200D,U+25CC" }] });
+const devanagari = localFont({ weight: "400", display: "swap", preload: false, adjustFontFallback: false, src: "../fonts/noto-devanagari.woff2", variable: "--font-devanagari", declarations: [{ prop: "unicode-range", value: "U+0900-097F,U+200C-200D,U+25CC" }] });
+const gujarati = localFont({ weight: "400", display: "swap", preload: false, adjustFontFallback: false, src: "../fonts/noto-gujarati.woff2", variable: "--font-gujarati", declarations: [{ prop: "unicode-range", value: "U+0964-0965,U+0A80-0AFF,U+200C-200D,U+25CC" }] });
+
 /**
  * GitHub Pages can't send security headers, so the policies that work from a
  * <meta> tag are set here. Next's static export needs inline scripts.
@@ -83,7 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en-IN"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${plexSans.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${plexSans.variable} ${plexMono.variable} ${kannada.variable} ${devanagari.variable} ${gujarati.variable} h-full antialiased`}
     >
       {process.env.NODE_ENV === "production" && (
         <head>

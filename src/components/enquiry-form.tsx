@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { asText, labels, limits, options, productFromParam, validate, type Errors, type Field, type Values } from "@/lib/enquiry";
+import { asText, industryFromParam, labels, limits, options, productFromParam, validate, type Errors, type Field, type Values } from "@/lib/enquiry";
 import { mailto, site } from "@/lib/site";
 
 /**
@@ -25,7 +25,7 @@ const inputCls = (bad: boolean) =>
 
 export function EnquiryForm() {
   const params = useSearchParams();
-  const [v, setV] = useState<Values>(() => ({ ...empty, product: productFromParam(params.get("product") ?? params.get("topic")) }));
+  const [v, setV] = useState<Values>(() => ({ ...empty, product: productFromParam(params.get("product") ?? params.get("topic")), industry: industryFromParam(params.get("industry")) }));
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [copied, setCopied] = useState(false);

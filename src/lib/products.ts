@@ -43,12 +43,12 @@ export const products: Record<ProductId, Product> = {
   ojji: {
     id: "ojji",
     name: "Ojji",
-    role: "Conversational lending",
-    headline: "Loan conversations in your customer’s language.",
+    role: "Conversational speech AI",
+    headline: "Built to understand India. Designed to speak like India.",
     summary:
-      "Ojji is an AI voice agent that explains a loan, answers questions, works out an indicative EMI and hands interested customers to your team.",
+      "Ojji is being engineered to understand the way Indians naturally communicate: across languages, accents, colloquial expressions, emotional cues and cultural contexts.",
     status: "development",
-    statusNote: "Runs end to end in simulation. Live phone calls have not been tested yet.",
+    statusNote: "Loan conversations run end to end in simulation. Live phone calls have not been tested yet.",
     href: "/ojji/",
     capabilities: [
       { title: "Five languages", body: "Hindi, Kannada, Gujarati, Marathi and Indian English, including mixed speech and mid-call switching.", status: "built" },
@@ -58,6 +58,7 @@ export const products: Record<ProductId, Product> = {
       { title: "Consent and calling limits", body: "Consent, opt-outs, calling hours and contact frequency are checked before a call starts.", status: "built" },
       { title: "Callback and human request", body: "Books a callback, or queues a priority call from a person when the customer asks for one.", status: "built" },
       { title: "Speech and phone providers", body: "Adapters for speech, language-model and telephony services.", status: "unverified" },
+      { title: "Our own speech models", body: "Self-hosted recognition, tone analysis and speech synthesis, trained for Indian languages.", status: "planned" },
       { title: "Live transfer to a person", body: "Passing the call across while the customer is still on the line.", status: "planned" },
       { title: "CRM and loan-system links", body: "Leads and call outcomes written back to your systems.", status: "planned" },
     ],

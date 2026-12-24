@@ -5,6 +5,19 @@ import { conversations } from "@/lib/demo/ojji";
 import { Glyph } from "../glyph";
 import { Illustrative } from "../ui";
 
+function Said({ who, note, lang, text, en }: { who: "Ojji" | "Customer"; note?: string; lang: string; text: string; en?: string }) {
+  return (
+    <>
+      <p className={`text-sm font-medium ${who === "Ojji" ? "text-teal" : "text-muted"}`}>
+        {who}
+        {note && <span className="ml-2 font-normal text-subtle">{note}</span>}
+      </p>
+      <p lang={lang} className="mt-0.5 leading-relaxed">{text}</p>
+      {en && <p className="mt-0.5 text-[0.9rem] leading-relaxed text-muted">{en}</p>}
+    </>
+  );
+}
+
 export function OjjiConversation() {
   const [lang, setLang] = useState(0);
   const [english, setEnglish] = useState(true);
@@ -14,7 +27,7 @@ export function OjjiConversation() {
   return (
     <div role="group" aria-label="Ojji walkthrough" className="overflow-hidden rounded-xl border border-line-strong bg-surface shadow-panel">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-canvas px-4 py-3 sm:px-5">
-        <p className="flex items-center gap-2.5 font-display font-semibold"><Glyph id="ojji" className="h-5 w-5" />Ojji loan conversation</p>
+        <p className="flex items-center gap-2.5 font-display font-semibold"><Glyph id="ojji" className="h-5 w-5" />What Ojji understands on a loan call</p>
         <Illustrative>Simulated call, fictional customer and lender</Illustrative>
       </div>
 
@@ -44,17 +57,30 @@ export function OjjiConversation() {
         )}
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_17.5rem]">
-        <div ref={listRef} tabIndex={0} role="region" aria-label={`${c.name} transcript`} className="max-h-[30rem] overflow-y-auto lg:h-0 lg:max-h-none lg:min-h-full overscroll-contain p-4 outline-offset-[-3px] sm:p-6">
+      <div className="grid grid-cols-[minmax(0,1fr)] lg:min-h-[42rem] lg:grid-cols-[minmax(0,1fr)_17.5rem]">
+        <div ref={listRef} tabIndex={0} role="region" aria-label={`${c.name} transcript`} className="max-h-[54rem] sm:max-h-[42rem] overflow-y-auto lg:h-0 lg:max-h-none lg:min-h-full overscroll-contain p-4 outline-offset-[-3px] sm:p-6">
           <ol className="space-y-4">
             {c.turns.map((t, i) => (
-              <li key={`${c.code}-${i}`} className={`max-w-[36rem] border-l-2 pl-4 ${t.who === "ojji" ? "border-teal" : "ml-6 border-line-strong sm:ml-14"}`}>
-                <p className={`text-sm font-medium ${t.who === "ojji" ? "text-teal" : "text-muted"}`}>
-                  {t.who === "ojji" ? "Ojji" : "Customer"}
-                  {t.note && <span className="ml-2 font-normal text-subtle">{t.note}</span>}
-                </p>
-                <p lang={c.code} className="mt-0.5 leading-relaxed">{t.text}</p>
-                {english && t.en && <p className="mt-0.5 text-[0.9rem] leading-relaxed text-muted">{t.en}</p>}
+              <li key={`${c.code}-${i}`} className={t.who === "ojji" ? "max-w-[36rem] border-l-2 border-teal pl-4" : "ml-5 max-w-[34rem] sm:ml-14"}>
+                {t.who === "ojji" ? (
+                  <Said who="Ojji" note={t.note} lang={c.code} text={t.text} en={english ? t.en : undefined} />
+                ) : (
+                  <div className="border border-line-strong">
+                    <div className="px-4 py-3"><Said who="Customer" lang={c.code} text={t.text} en={english ? t.en : undefined} /></div>
+                    {t.understood && <div className="border-t border-line bg-teal-soft px-4 py-3">
+                      <p className="text-sm font-medium text-teal">Ojji understood</p>
+                      <dl className="mt-1.5 flex flex-wrap gap-x-7 gap-y-2">
+                        {t.understood.map(([k, v]) => (
+                          <div key={k}>
+                            <dt className="text-xs text-muted">{k}</dt>
+                            <dd className="font-display font-semibold leading-snug">{v}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                      {t.tip && <p className="mt-2 text-sm leading-relaxed text-muted">{t.tip}</p>}
+                    </div>}
+                  </div>
+                )}
               </li>
             ))}
           </ol>

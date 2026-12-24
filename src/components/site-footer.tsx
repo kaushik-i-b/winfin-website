@@ -20,7 +20,7 @@ export function SiteFooter() {
             </p>
             <p className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-on-navy">
               An AI and software company based in {site.location}, developing
-              Saakshi, Vaani and Oppuna.
+              Saakshi, Vaani, Nexus and Oppuna.
             </p>
           </div>
 
@@ -35,6 +35,7 @@ export function SiteFooter() {
 
           <FooterCol title="Company">
             <FooterLink href="/vaani/">Vaani AI voice agent</FooterLink>
+            <FooterLink href="/nexus/">Winfin Nexus platform</FooterLink>
             <FooterLink href="/oppuna/">Oppuna wellness app</FooterLink>
             <FooterLink href="/services/">Custom software &amp; AI</FooterLink>
             <FooterLink href="/about/">About</FooterLink>

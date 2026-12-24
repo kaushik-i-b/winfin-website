@@ -1,6 +1,6 @@
 # Winfin Technologies — website
 
-Website for Winfin Technologies. **Saakshi** (AI call review for lending and collections, in development) is the flagship and the focus of the homepage. **Vaani** (multilingual AI voice agent for loan sales, in development) and **Oppuna** appear under "More from Winfin".
+Website for Winfin Technologies. **Saakshi** (AI call review for lending and collections, in development) is the flagship and the focus of the homepage. **Vaani** (multilingual AI voice agent for loan sales, in development), **Winfin Nexus** (modular operating platform for financial institutions, product vision) and **Oppuna** appear under "More from Winfin".
 
 The main conversion goal is a Saakshi pilot enquiry. Every "Discuss a pilot" action leads to the `#pilot-enquiry` section on the homepage, whose main button is `mailto:sales@winfintechnologies.com?subject=Saakshi%20pilot%20enquiry`.
 
@@ -77,6 +77,7 @@ To preview the static build locally: `npm run build && npx serve out` (or any st
 | Saakshi | `/saakshi/` | AI Recovery Call Monitoring for Lenders \| Saakshi | Recovery call monitoring, AI QA for collections, FAQ |
 | Saakshi pilot | `/saakshi/pilot/` | Recovery Call Review Pilot for Lenders & Collection Agencies \| Saakshi | Pilot scope, setup, pilot FAQ, enquiry |
 | Vaani | `/vaani/` | Vaani: Multilingual AI Voice Agent for Loan Sales \| Winfin | AI voice agent for banks and NBFCs, FAQ |
+| Nexus | `/nexus/` | Winfin Nexus: Operating Platform for NBFCs & Lenders | Operating platform for financial institutions, FAQ |
 | Oppuna | `/oppuna/` | Oppuna: Offline AI Wellness Journal & Private Mood Tracker | Offline AI journal, private mood tracking |
 | Services | `/services/` | Custom AI & Software Engineering Services \| Winfin Technologies | Custom software and AI engineering |
 | About | `/about/` | About Winfin Technologies \| AI & Software Company in India | Company information |
@@ -89,12 +90,12 @@ Each page sets its title, description, canonical and social tags through `pageMe
 - **URLs:** trailing slashes everywhere; GitHub Pages redirects `/saakshi` to `/saakshi/`. Self-referencing absolute canonicals on the production domain. `www` redirects to the apex domain (GitHub Pages custom-domain handling). `/products/` and `/home/` are noindex pages that redirect immediately to `/saakshi/` and `/`.
 - **Indexing:** see `ALLOW_INDEXING` above. `robots.txt` (`src/app/robots.ts`) and `sitemap.xml` (`src/app/sitemap.ts`) use the configured domain. Update `lastModified` in `sitemap.ts` when content changes meaningfully.
 - **404:** unknown URLs return HTTP 404 with a `noindex` page linking to the main sections.
-- **Social sharing:** Open Graph and Twitter tags on every page, with static 1200×630 images in `public/og/` (`saakshi.png`, `vaani.png`, `oppuna.png`).
+- **Social sharing:** Open Graph and Twitter tags on every page, with static 1200×630 images in `public/og/` (`saakshi.png`, `vaani.png`, `nexus.png`, `oppuna.png`).
 - **Structured data (JSON-LD):**
   - `Organization` and `WebSite` on every page (`layout.tsx`), with the logo at `public/logo.png`.
   - `BreadcrumbList` on internal pages, matching the visible breadcrumbs.
   - `SoftwareApplication` for Oppuna.
-  - `WebPage` for Saakshi and Vaani.
+  - `WebPage` for Saakshi, Vaani and Nexus.
 
   Saakshi has no software-application markup because it is not released. Add it, with offers and pricing, only once it is available. No ratings, prices or social profiles are included because none are verified. Add `sameAs` links to `Organization` once official profiles exist.
 - **Performance:** no raster images in the page content (SVG and CSS only), fonts self-hosted via `next/font` with preloading, and minimal client JavaScript. Measured on the production build at 375px: layout shift 0.
@@ -135,6 +136,7 @@ src/
     saakshi/page.tsx         Saakshi product page, demo, human review, FAQ
     saakshi/pilot/page.tsx   Pilot scope, stages, pilot FAQ, enquiry
     vaani/page.tsx           Vaani product page, sample call, controls, FAQ
+    nexus/page.tsx           Nexus feature areas, AI agents, audiences, FAQ
     oppuna/page.tsx          Oppuna page and FAQ
     services/page.tsx        Services and engagement models
     about/page.tsx           Company

@@ -381,6 +381,26 @@ export default function Home() {
             </div>
           </article>
 
+          <article aria-labelledby="nexus-heading" className="reveal mt-6 grid gap-8 rounded-xl border border-line bg-surface p-7 shadow-[inset_4px_0_0_var(--color-accent)] sm:p-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
+            <div>
+              <div className="flex flex-wrap items-center gap-3">
+                <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-lg bg-accent-soft text-sm font-semibold text-accent">N</span>
+                <h3 id="nexus-heading" className="text-2xl font-semibold tracking-[-0.01em]">Winfin Nexus</h3>
+                <StatusPill tone="planned">Product vision</StatusPill>
+              </div>
+              <p className="mt-4 text-lg font-medium">Run your institution from one platform.</p>
+              <p className="mt-2 max-w-xl leading-relaxed text-muted">
+                Nexus is a planned platform for NBFCs, credit societies and
+                lenders. It is designed to connect sales, vendors, finance,
+                lending and risk, alongside the systems you already use.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+              <ButtonLink href="/nexus/">See what Nexus covers</ButtonLink>
+              <ButtonLink href={mail.nexus} variant="secondary">Discuss a Nexus pilot</ButtonLink>
+            </div>
+          </article>
+
           <article aria-labelledby="oppuna-heading" className="reveal mt-6 grid gap-8 rounded-xl border border-line bg-surface p-7 shadow-[inset_4px_0_0_var(--color-lavender)] sm:p-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
             <div>
               <div className="flex flex-wrap items-center gap-3">
@@ -431,7 +451,7 @@ export default function Home() {
             <Eyebrow className="text-accent">About Winfin Technologies</Eyebrow>
             <h2 id="company-heading" className="mt-3 text-3xl font-medium leading-[1.15] tracking-[-0.02em] sm:text-[2.5rem] sm:leading-[1.1]">
               The company developing{" "}
-              Saakshi, Vaani and Oppuna.
+              Saakshi, Vaani, Nexus and Oppuna.
             </h2>
             <p className="mt-5 max-w-lg leading-relaxed text-muted">
               {site.name} is an AI and software company based in {site.location}.

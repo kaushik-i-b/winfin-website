@@ -8,7 +8,7 @@ import { mail, site } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Contact Winfin Technologies | Saakshi Pilots & Partnership Enquiries",
   description:
-    "Contact Winfin Technologies about a Saakshi or Vaani pilot, a platform integration, a custom software project, product licensing or partnerships.",
+    "Contact Winfin Technologies about a Saakshi, Vaani or Nexus pilot, a platform integration, a custom software project, product licensing or partnerships.",
   path: "/contact/",
 });
 
@@ -24,6 +24,12 @@ const routes = [
     body: "For banks and NBFCs interested in AI voice calls for loan sales.",
     href: mail.vaani,
     cta: "Discuss a Vaani pilot",
+  },
+  {
+    title: "Nexus pilots",
+    body: "For NBFCs, credit societies and lenders who want to help shape the platform.",
+    href: mail.nexus,
+    cta: "Discuss a Nexus pilot",
   },
   {
     title: "Software projects",
@@ -70,7 +76,7 @@ export default function ContactPage() {
       <section aria-labelledby="email-routes">
         <Container className="pt-16 sm:pt-20">
           <h2 id="email-routes" className="sr-only">Email us directly</h2>
-          <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {routes.map((r) => (
               <li key={r.title}>
                 <a

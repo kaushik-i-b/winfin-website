@@ -3,6 +3,7 @@
 export const topics = {
   saakshi: "Saakshi pilot",
   vaani: "Vaani pilot",
+  nexus: "Winfin Nexus pilot",
   integration: "Saakshi integration",
   general: "General enquiry",
   project: "Software project",

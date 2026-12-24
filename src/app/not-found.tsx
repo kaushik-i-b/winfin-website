@@ -25,6 +25,7 @@ export default function NotFound() {
       </div>
       <ul className="mt-12 flex flex-wrap gap-x-6 gap-y-3 text-muted">
         <li><Link href="/vaani/" className="underline decoration-line-strong underline-offset-4 hover:text-accent">Vaani</Link></li>
+        <li><Link href="/nexus/" className="underline decoration-line-strong underline-offset-4 hover:text-accent">Winfin Nexus</Link></li>
         <li><Link href="/oppuna/" className="underline decoration-line-strong underline-offset-4 hover:text-accent">Oppuna</Link></li>
         <li><Link href="/services/" className="underline decoration-line-strong underline-offset-4 hover:text-accent">Custom software &amp; AI</Link></li>
         <li><Link href="/about/" className="underline decoration-line-strong underline-offset-4 hover:text-accent">About Winfin</Link></li>

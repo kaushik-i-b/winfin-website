@@ -6,7 +6,7 @@ export const site = {
   shortName: "Winfin",
   tagline: "Saakshi — AI call review for lending and collections",
   description:
-    "Winfin Technologies is an India-based AI and software company developing Saakshi, an AI call-review product for lenders, NBFCs and collection agencies, Vaani, a multilingual AI voice agent for loan sales, and Oppuna, a private on-device wellness companion.",
+    "Winfin Technologies is an India-based AI and software company developing Saakshi, an AI call-review product for lenders, NBFCs and collection agencies, Vaani, a multilingual AI voice agent for loan sales, Winfin Nexus, a planned operating platform for financial institutions, and Oppuna, a private on-device wellness companion.",
   /** Production origin, without a trailing slash. NEXT_PUBLIC_SITE_URL overrides it. */
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://winfintechnologies.com").replace(/\/+$/, ""),
   email: "sales@winfintechnologies.com",
@@ -28,6 +28,7 @@ export const nav = [
   { href: "/saakshi/", label: "Saakshi" },
   { href: "/saakshi/pilot/", label: "Saakshi pilot" },
   { href: "/vaani/", label: "Vaani" },
+  { href: "/nexus/", label: "Nexus" },
   { href: "/oppuna/", label: "Oppuna" },
   { href: "/contact/", label: "Contact" },
 ] as const;
@@ -67,6 +68,11 @@ export const mail = {
     subject: "Vaani pilot enquiry",
     body:
       "Hello Winfin team,\n\nOrganisation:\nLoan products:\nLanguages needed:\nApproximate monthly calls:\n\n",
+  }),
+  nexus: mailto({
+    subject: "Winfin Nexus pilot enquiry",
+    body:
+      "Hello Winfin team,\n\nOrganisation:\nInstitution type (credit society / NBFC / lender):\nWorkflow to start with:\nSystems you use today:\n\n",
   }),
   integration: mailto({
     subject: "Saakshi integration enquiry",

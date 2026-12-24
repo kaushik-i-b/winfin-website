@@ -22,7 +22,7 @@ for (const [f, h] of html) {
   const noindex = /name="robots" content="noindex/.test(h) && process.env.ALLOW_INDEXING === "true";
   const title = h.match(/<title>([^<]*)/)?.[1] ?? "";
   const desc = h.match(/name="description" content="([^"]*)/)?.[1] ?? "";
-  const utility = /(404|_not-found|home)/.test(f);
+  const utility = /(404|_not-found|home|vaani)/.test(f);
   if (!utility && !noindex) {
     if (!title) problems.push(`${f}: no title`);
     if (title.replace(/&amp;/g, "&").length > 65) problems.push(`${f}: title is ${title.length} characters`);

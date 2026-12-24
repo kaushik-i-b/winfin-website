@@ -16,7 +16,7 @@ type Edge = { to: number; built: boolean };
 
 const systems = ["Telephony", "CRM", "Loan systems", "Accounting"];
 const outcomes = ["Human review", "Follow-up", "Reports", "Audit record"];
-const order: FinanceId[] = ["saakshi", "vaani", "nexus"];
+const order: FinanceId[] = ["saakshi", "ojji", "nexus"];
 
 const edges: Record<FinanceId, { in: Edge[]; out: Edge[]; caption: string }> = {
   saakshi: {
@@ -24,7 +24,7 @@ const edges: Record<FinanceId, { in: Edge[]; out: Edge[]; caption: string }> = {
     out: [{ to: 0, built: false }, { to: 2, built: false }, { to: 3, built: false }],
     caption: "Recorded calls in. Reviewed findings out, with the evidence attached.",
   },
-  vaani: {
+  ojji: {
     in: [{ to: 0, built: false }, { to: 1, built: false }],
     out: [{ to: 0, built: true }, { to: 1, built: true }, { to: 2, built: true }, { to: 3, built: true }],
     caption: "Loan conversations in five languages. Every call ends in a report, an audit record and a next step for a person.",
@@ -70,7 +70,7 @@ function Nodes({ labels, on, title }: { labels: string[]; on: number[]; title: s
 }
 
 export function EcosystemMap() {
-  const [active, setActive] = useState<FinanceId>("vaani");
+  const [active, setActive] = useState<FinanceId>("ojji");
   const product = financeProducts.find((p) => p.id === active)!;
   const e = edges[active];
   return (

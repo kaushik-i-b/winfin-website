@@ -1,6 +1,6 @@
 import type { CapabilityStatus, ProductStatus } from "./status";
 
-export type ProductId = "saakshi" | "vaani" | "nexus" | "oppuna";
+export type ProductId = "saakshi" | "ojji" | "nexus" | "oppuna";
 
 export type Capability = { title: string; body: string; status: CapabilityStatus };
 
@@ -40,16 +40,16 @@ export const products: Record<ProductId, Product> = {
       { title: "Collection operations", body: "Case queues, allocation, promise-to-pay tracking and settlement approvals.", status: "planned" },
     ],
   },
-  vaani: {
-    id: "vaani",
-    name: "Vaani",
+  ojji: {
+    id: "ojji",
+    name: "Ojji",
     role: "Conversational lending",
     headline: "Loan conversations in your customer’s language.",
     summary:
-      "Vaani is an AI voice agent that explains a loan, answers questions, works out an indicative EMI and hands interested customers to your team.",
+      "Ojji is an AI voice agent that explains a loan, answers questions, works out an indicative EMI and hands interested customers to your team.",
     status: "development",
     statusNote: "Runs end to end in simulation. Live phone calls have not been tested yet.",
-    href: "/vaani/",
+    href: "/ojji/",
     capabilities: [
       { title: "Five languages", body: "Hindi, Kannada, Gujarati, Marathi and Indian English, including mixed speech and mid-call switching.", status: "built" },
       { title: "AI disclosure first", body: "Every call opens by saying it is an AI. The line is fixed wording and cannot be interrupted.", status: "built" },
@@ -92,4 +92,4 @@ export const products: Record<ProductId, Product> = {
   },
 };
 
-export const financeProducts = [products.saakshi, products.vaani, products.nexus];
+export const financeProducts = [products.saakshi, products.ojji, products.nexus];

@@ -1,4 +1,4 @@
-/** What happens to one AI sentence in Vaani before a customer hears it. Taken from the code. */
+/** What happens to one AI sentence in Ojji before a customer hears it. Taken from the code. */
 const stages: { title: string; body: string; kind: "input" | "fixed" | "model" | "gate" | "output" }[] = [
   { title: "Customer speaks", body: "Speech becomes text. OTPs, card numbers and ID numbers are redacted.", kind: "input" },
   { title: "Rules choose the step", body: "A fixed sequence decides what the call needs next.", kind: "fixed" },
@@ -24,7 +24,7 @@ export function SentencePath() {
           </li>
         ))}
       </ol>
-      <figcaption id="path-caption" className="mt-4 text-sm text-muted">The dashed step is the only one that can involve a language model. This path is implemented in Vaani and covered by its tests.</figcaption>
+      <figcaption id="path-caption" className="mt-4 text-sm text-muted">The dashed step is the only one that can involve a language model. This path is implemented in Ojji and covered by its tests.</figcaption>
     </figure>
   );
 }

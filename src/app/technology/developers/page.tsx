@@ -5,11 +5,11 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Developer Resources: Events and Interfaces | Winfin",
-  description: "How Vaani’s audit events, hash chain, provider adapters and API areas are structured, for engineers assessing Winfin technology.",
+  description: "How Ojji’s audit events, hash chain, provider adapters and API areas are structured, for engineers assessing Winfin technology.",
   path: "/technology/developers/",
 });
 
-// Shape taken from AuditEvent in Vaani's contracts package. Values are examples.
+// Shape taken from AuditEvent in Ojji's contracts package. Values are examples.
 const event = `{
   "call_id": "demo-call-01",
   "sequence": 186,
@@ -35,7 +35,7 @@ const areas = [
 export default function DevelopersPage() {
   return (
     <>
-      <PageHeader breadcrumbs={<Breadcrumbs items={[{ name: "Technology", path: "/technology/" }, { name: "Developer resources", path: "/technology/developers/" }]} />} title="Interfaces an engineer can inspect." lede={<p>Vaani is our most complete codebase, so these notes describe it. There is no public API or sandbox yet. We share access details during a technical review.</p>} />
+      <PageHeader breadcrumbs={<Breadcrumbs items={[{ name: "Technology", path: "/technology/" }, { name: "Developer resources", path: "/technology/developers/" }]} />} title="Interfaces an engineer can inspect." lede={<p>Ojji is our most complete codebase, so these notes describe it. There is no public API or sandbox yet. We share access details during a technical review.</p>} />
       <Section labelledBy="event-heading">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-14">
           <div>
@@ -49,9 +49,9 @@ export default function DevelopersPage() {
           </figure>
         </div>
       </Section>
-      <Section tone="surface" labelledBy="api-heading"><SectionHead id="api-heading" title="API areas in Vaani"><p>The console uses these same endpoints. Access is by role, and every request is limited to one organisation.</p></SectionHead><div className="mt-8"><Ledger rows={areas} /></div></Section>
+      <Section tone="surface" labelledBy="api-heading"><SectionHead id="api-heading" title="API areas in Ojji"><p>The console uses these same endpoints. Access is by role, and every request is limited to one organisation.</p></SectionHead><div className="mt-8"><Ledger rows={areas} /></div></Section>
       <Section labelledBy="adapter-heading"><SectionHead id="adapter-heading" title="Adding a provider"><p>Speech, language-model and telephony services each sit behind a small interface. An adapter states what it can do, such as streaming or a given language, and has contract tests that run without calling the real service.</p></SectionHead></Section>
-      <EnquiryBand title="Arrange a technical review." body="For institutions and partners assessing an integration. We’ll cover interfaces, tests and known gaps." product="vaani" />
+      <EnquiryBand title="Arrange a technical review." body="For institutions and partners assessing an integration. We’ll cover interfaces, tests and known gaps." product="ojji" />
     </>
   );
 }

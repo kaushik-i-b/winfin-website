@@ -1,7 +1,7 @@
 // Enquiry form options and validation. No borrower or customer data is asked for.
 export const options = {
   industry: ["Bank", "NBFC", "Credit cooperative", "Collection agency", "Financial technology partner", "Other"],
-  product: ["Saakshi", "Vaani", "Winfin Nexus", "More than one product", "Implementation services", "Not sure yet"],
+  product: ["Saakshi", "Ojji", "Winfin Nexus", "More than one product", "Implementation services", "Not sure yet"],
   scale: ["Small: one team or location", "Medium: several teams or branches", "Large: many branches or partner agencies", "Prefer to discuss"],
   deployment: ["Shared cloud", "Private cloud", "On our own servers", "Not decided"],
 } as const;
@@ -12,12 +12,13 @@ export type Errors = Partial<Record<Field, string>>;
 
 export const limits = { organisation: 160, email: 200, name: 120, requirements: 3000 };
 
-/** Accepts ?product=vaani and the older ?topic=vaani links. */
+/** Accepts ?product=ojji and the older ?topic=ojji links. Ojji was called Vaani until December 2026. */
 export function productFromParam(p: string | null): string {
   const map: Record<string, string> = {
     saakshi: "Saakshi",
     integration: "Saakshi",
-    vaani: "Vaani",
+    ojji: "Ojji",
+    vaani: "Ojji",
     nexus: "Winfin Nexus",
     project: "Implementation services",
     licensing: "Implementation services",

@@ -2,13 +2,13 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqList } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeader, Section } from "@/components/ui";
-import { companyFaqs, nexusFaqs, vaaniFaqs } from "@/lib/faqs";
+import { companyFaqs, nexusFaqs, ojjiFaqs } from "@/lib/faqs";
 import { pilotFaqs, saakshiFaqs } from "@/lib/saakshi";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Frequently Asked Questions | Winfin Technologies",
-  description: "Answers about Winfin, Saakshi recovery call review, Vaani voice agents and Winfin Nexus: availability, languages, data handling and human review.",
+  description: "Answers about Winfin, Saakshi recovery call review, Ojji voice agents and Winfin Nexus: availability, languages, data handling and human review.",
   path: "/resources/faqs/",
 });
 
@@ -16,7 +16,7 @@ const groups = [
   { id: "company", title: "Winfin", items: companyFaqs },
   { id: "saakshi", title: "Saakshi", items: saakshiFaqs },
   { id: "pilots", title: "Saakshi pilots", items: pilotFaqs },
-  { id: "vaani", title: "Vaani", items: vaaniFaqs },
+  { id: "ojji", title: "Ojji", items: ojjiFaqs },
   { id: "nexus", title: "Winfin Nexus", items: nexusFaqs },
 ];
 

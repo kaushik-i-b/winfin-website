@@ -10,9 +10,9 @@ export const metadata = pageMetadata({
 });
 
 const about: Record<string, string> = {
-  "/resources/demos/": "Try Saakshi, Vaani and Nexus in your browser, with fictional data.",
+  "/resources/demos/": "Try Saakshi, Ojji and Nexus in your browser, with fictional data.",
   "/resources/brochures/": "Short product summaries to print or save as PDF.",
-  "/resources/documentation/": "How Vaani is put together, how it is tested, and its known limits.",
+  "/resources/documentation/": "How Ojji is put together, how it is tested, and its known limits.",
   "/resources/insights/": "Short articles on recovery, lending and trustworthy AI.",
   "/resources/faqs/": "Answers about our products and company.",
 };

@@ -56,7 +56,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={() => apply(next)}
       aria-label={`Colour theme: ${labels[mode]}. Switch to ${labels[next]}.`}
       title={`Theme: ${labels[mode]}`}
-      className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-line-strong hover:text-ink ${className}`}
+      className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line-strong text-muted transition-colors hover:border-line-strong hover:text-ink ${className}`}
     >
       <svg viewBox="0 0 20 20" className="h-[1.1rem] w-[1.1rem]" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         {mode === "light" && (

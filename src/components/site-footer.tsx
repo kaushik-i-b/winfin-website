@@ -1,108 +1,60 @@
 import Link from "next/link";
 import { LogoMark } from "./logo";
 import { Container } from "./ui";
-import { mail, oppunaLinks, pilotHref, site } from "@/lib/site";
+import { nav } from "@/lib/nav";
+import { mailto, site } from "@/lib/site";
 
-const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
+const group = (label: string) => nav.find((g) => g.label === label)?.links ?? [];
+const link = "inline-flex min-h-8 items-center text-on-navy transition-colors hover:text-white";
 
 export function SiteFooter() {
+  const columns = [
+    { title: "Products", links: [...group("Products").slice(0, 3), { href: "/oppuna/", label: "Oppuna" }, { href: "/products/", label: "All products" }] },
+    { title: "Industries", links: group("Industries") },
+    { title: "Technology", links: group("Technology") },
+    {
+      title: "Company",
+      links: [
+        { href: "/about/", label: "About Winfin" },
+        { href: "/security/", label: "Security & Trust" },
+        { href: "/resources/", label: "Resources" },
+        { href: "/services/", label: "Implementation services" },
+        { href: "/contact/", label: "Contact" },
+      ],
+    },
+  ];
   return (
-    <footer className="on-navy border-t border-navy-line bg-navy text-white">
-      <Container className="py-16 sm:py-20">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="site on-navy bg-navy text-white">
+      <Container className="py-14">
+        <div className="grid gap-10 lg:grid-cols-[1.25fr_3fr] lg:gap-16">
           <div>
-            <div className="flex items-center gap-2.5 text-white">
-              <LogoMark className="h-8 w-8" />
-              <span className="font-semibold">{site.name}</span>
-            </div>
-            <p className="mt-5 max-w-xs text-lg font-medium leading-snug text-white">
-              Every recovery call. Evidence your team can review.
-            </p>
-            <p className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-on-navy">
-              An AI and software company based in {site.location}, developing
-              Saakshi, Vaani, Nexus and Oppuna.
-            </p>
+            <p className="flex items-center gap-3 font-display text-lg font-semibold"><LogoMark className="h-6 w-auto" onDark />{site.name}</p>
+            <p className="mt-4 max-w-[32ch] leading-relaxed text-on-navy">{site.tagline}</p>
+            <ul className="mt-5 text-[0.95rem]">
+              <li><a href={mailto({ subject: "Enquiry for Winfin Technologies" })} className={link}>{site.email}</a></li>
+              <li><a href={`tel:${site.phoneHref}`} className={link}>{site.phone}</a></li>
+              <li className="flex min-h-8 items-center text-on-navy">{site.location}</li>
+            </ul>
           </div>
-
-          <FooterCol title="Saakshi">
-            <FooterLink href="/saakshi/">AI recovery call monitoring</FooterLink>
-            <FooterLink href="/saakshi/#how-it-works">How Saakshi works</FooterLink>
-            <FooterLink href="/#example">Example investigation</FooterLink>
-            <FooterLink href="/saakshi/pilot/">Pilot scope</FooterLink>
-            <FooterLink href="/saakshi/#faq">Saakshi FAQ</FooterLink>
-            <FooterLink href={pilotHref}>Discuss a pilot</FooterLink>
-          </FooterCol>
-
-          <FooterCol title="Company">
-            <FooterLink href="/vaani/">Vaani AI voice agent</FooterLink>
-            <FooterLink href="/nexus/">Winfin Nexus platform</FooterLink>
-            <FooterLink href="/oppuna/">Oppuna wellness app</FooterLink>
-            <FooterLink href="/services/">Custom software &amp; AI</FooterLink>
-            <FooterLink href="/about/">About</FooterLink>
-            <FooterLink href="/contact/">Contact</FooterLink>
-          </FooterCol>
-
-          <FooterCol title="Get in touch">
-            <li>
-              <a href={mail.general} className="break-all text-on-navy transition-colors hover:text-white">
-                {site.email}
-              </a>
-            </li>
-            <li>
-              <a href={`tel:${site.phoneHref}`} className="whitespace-nowrap text-on-navy transition-colors hover:text-white">
-                {site.phone}
-              </a>
-            </li>
-            <li>
-              <a href={mail.saakshi} className="text-on-navy transition-colors hover:text-white">
-                Saakshi pilot enquiry
-              </a>
-            </li>
-            <FooterLink href="/contact/?topic=project">Start a project</FooterLink>
-            <li>
-              <a href={mail.licensing} className="text-on-navy transition-colors hover:text-white">
-                Licensing enquiries
-              </a>
-            </li>
-          </FooterCol>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-4">
+            {columns.map((c) => (
+              <div key={c.title}>
+                <h2 className="text-[0.95rem] font-semibold">{c.title}</h2>
+                <ul className="mt-2.5 text-[0.95rem]">
+                  {c.links.map((l) => <li key={l.href}><Link href={l.href} className={link}>{l.label}</Link></li>)}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
-
-        <div className="mt-16 flex flex-col gap-4 border-t border-navy-line pt-8 text-sm text-on-navy sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {site.name}. All rights reserved.
-          </p>
-          <p className="flex flex-wrap gap-x-5 gap-y-2">
-            <span>Oppuna:</span>
-            <a href={oppunaLinks.privacy} {...ext} className="hover:text-white">
-              Privacy policy<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-            <a href={oppunaLinks.terms} {...ext} className="hover:text-white">
-              Terms<span className="sr-only"> (opens in a new tab)</span>
-            </a>
+        <div className="mt-12 flex flex-col gap-3 border-t border-navy-line pt-6 text-sm text-on-navy md:flex-row md:justify-between">
+          <p>© 2026 {site.name}. Product demonstrations use fictional data.</p>
+          <p className="flex gap-6">
+            <Link href="/privacy/" className="hover:text-white">Privacy policy</Link>
+            <Link href="/terms/" className="hover:text-white">Terms of use</Link>
           </p>
         </div>
       </Container>
     </footer>
-  );
-}
-
-function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <h2 className="text-sm font-semibold text-white">
-        {title}
-      </h2>
-      <ul className="mt-4 space-y-2.5 text-[0.95rem]">{children}</ul>
-    </div>
-  );
-}
-
-function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <li>
-      <Link href={href} className="text-on-navy transition-colors hover:text-white">
-        {children}
-      </Link>
-    </li>
   );
 }

@@ -1,123 +1,41 @@
-import { CtaBand } from "@/components/cta-band";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { EnquiryBand } from "@/components/product-page";
+import { ButtonLink, Ledger, PageHeader, Section, SectionHead } from "@/components/ui";
 import { pageMetadata } from "@/lib/seo";
-import { ButtonLink, Container, Eyebrow, PageHeader } from "@/components/ui";
-import { engagements, services } from "@/lib/content";
-import { mail } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Custom AI & Software Engineering Services | Winfin Technologies",
-  description:
-    "AI agents, workflow automation, RAG knowledge assistants, document intelligence, custom apps and integrations, built by Winfin Technologies in India.",
+  title: "Implementation and Integration Services | Winfin",
+  description: "Implementation services for financial institutions adopting Winfin products: integration, workflow design, document processing, assistants and licensing.",
   path: "/services/",
 });
 
-const process = [
-  ["Understand", "We start with the work, not the model: who does it today, what good looks like, and where errors are costly."],
-  ["Prove", "A focused prototype on your real data, evaluated against cases you choose."],
-  ["Build", "Production engineering — integration, security, monitoring and the human review steps the use case needs."],
-  ["Operate", "Handover with documentation, or an ongoing partnership to run and improve what we built."],
-];
+// Section ids are kept from the earlier services page so old links still work.
+const services = [
+  ["backend", "Systems integration", "APIs and data pipelines that link our products to your CRM, loan, accounting, telephony and identity systems, with monitoring and sensible failure handling."],
+  ["ai-agents", "Workflow design", "Agents and automations with clear boundaries, approval steps where they matter, and a log of every action."],
+  ["document-intelligence", "Document processing", "Reading statements, invoices and application forms, checking the fields against your rules, and sending doubtful cases to a person."],
+  ["rag", "Knowledge assistants", "Search across your policies and procedures that cites the passage it used and respects who may see what."],
+  ["apps", "Customer and staff applications", "Portals, mobile apps and internal tools built around a Winfin product."],
+  ["licensing", "Product licensing", "Use a Winfin product or component inside your own environment or platform."],
+] as const;
+
+const process = [["Understand", "Who does the work today, what good looks like, and where errors cost most."], ["Prove", "A focused trial, judged against cases you choose."], ["Build", "Integration, security, monitoring and human review."], ["Operate", "Handover with documentation, or continued support."]];
 
 export default function ServicesPage() {
   return (
     <>
-      <PageHeader
-        breadcrumbs={<Breadcrumbs items={[{ name: "Services", path: "/services/" }]} />}
-        eyebrow="Services"
-        title={
-          <>
-            AI and software engineering for{" "}
-            work that matters.
-          </>
-        }
-        lede="We apply the same engineering we use on our own products to client systems — from a single integration to a long-running partnership."
-      >
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/contact/?topic=project">Discuss a project</ButtonLink>
-          <ButtonLink href="#engagements" variant="secondary" arrow={false}>Ways to work with us ↓</ButtonLink>
-        </div>
+      <PageHeader breadcrumbs={<Breadcrumbs items={[{ name: "Implementation services", path: "/services/" }]} />} title="Implementation, by the people who build it." lede={<p>Our products come first. Where your systems or workflows need something more, our engineers do that work with you.</p>}>
+        <ButtonLink href="/request-demo/?product=project">Discuss an implementation</ButtonLink>
       </PageHeader>
-
-      <section aria-label="Service areas">
-        <Container className="py-20 sm:py-28">
-          <ul className="grid gap-6 md:grid-cols-2">
-            {services.map((s, i) => (
-              <li
-                key={s.id}
-                id={s.id}
-                className="reveal group relative flex flex-col rounded-xl border border-line bg-surface p-8 transition-colors hover:border-accent/30 sm:p-10"
-              >
-                <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>
-                <h2 className="mt-4 text-xl font-semibold">{s.title}</h2>
-                <p className="mt-4 leading-relaxed text-muted">{s.body}</p>
-                <h3 className="mt-6 text-sm font-semibold text-ink">Typical work</h3>
-                <ul className="mt-3 space-y-2">
-                  {s.examples.map((e) => (
-                    <li key={e} className="flex gap-3 text-[0.95rem] text-ink">
-                      <span aria-hidden="true" className="mt-2.5 h-1 w-3 shrink-0 rounded-full bg-accent" />
-                      {e}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      <section aria-labelledby="process-heading" className="bg-surface text-ink">
-        <Container className="py-20 sm:py-24">
-          <Eyebrow className="text-accent">How a project runs</Eyebrow>
-          <h2 id="process-heading" className="mt-3 max-w-2xl text-3xl font-medium leading-[1.15] tracking-[-0.02em] sm:text-[2.5rem] sm:leading-[1.1]">
-            Small proofs before big builds.
-          </h2>
-          <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {process.map(([t, d], i) => (
-              <li key={t} className="reveal border-t-2 border-accent pt-6">
-                <span className="text-sm font-semibold text-accent">Step {i + 1}</span>
-                <h3 className="mt-2 text-3xl">{t}</h3>
-                <p className="mt-3 leading-relaxed text-muted">{d}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
-
-      <section id="engagements" aria-labelledby="engagements-heading">
-        <Container className="py-20 sm:py-24">
-          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
-              <Eyebrow className="text-accent">Engagements</Eyebrow>
-              <h2 id="engagements-heading" className="mt-3 text-3xl font-medium leading-[1.15] tracking-[-0.02em] sm:text-[2.5rem] sm:leading-[1.1]">
-                Three ways to work with us.
-              </h2>
-              <div className="mt-8 rounded-xl border border-accent/20 bg-accent-soft p-6">
-                <h3 className="font-medium text-accent">Pricing</h3>
-                <p className="mt-2 leading-relaxed text-muted">
-                  Every engagement is scoped to the problem, so we don’t publish
-                  rate cards. Tell us what you need and we’ll come back with a
-                  clear proposal.
-                </p>
-              </div>
-            </div>
-            <ul className="divide-y divide-line border-y border-line">
-              {engagements.map((e) => (
-                <li key={e.title} className="grid gap-3 py-8 sm:grid-cols-[1fr_1.3fr] sm:gap-10">
-                  <h3 className="text-xl font-semibold">{e.title}</h3>
-                  <p className="leading-relaxed text-muted">{e.body}</p>
-                </li>
-              ))}
-              <li className="flex flex-col gap-3 py-8 sm:flex-row">
-                <ButtonLink href="/contact/?topic=project">Discuss a project</ButtonLink>
-                <ButtonLink href={mail.licensing} variant="secondary">Email about licensing</ButtonLink>
-              </li>
-            </ul>
-          </div>
-        </Container>
-      </section>
-
-      <CtaBand />
+      <Section labelledBy="areas-heading">
+        <SectionHead id="areas-heading" title="Where we help" />
+        <div className="mt-8"><Ledger rows={services.map(([id, t, d]) => ({ term: <span id={id} className="scroll-mt-24">{t}</span>, detail: d }))} /></div>
+      </Section>
+      <Section id="engagements" tone="surface" labelledBy="process-heading">
+        <SectionHead id="process-heading" title="Small proofs before big builds."><p>Work is scoped to a defined outcome, or runs as an ongoing partnership alongside your team. Each proposal states the scope, timeline and price.</p></SectionHead>
+        <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{process.map(([t, d], i) => <li key={t} className="border-t-2 border-accent pt-4"><h3 className="font-display text-lg font-semibold">{i + 1}. {t}</h3><p className="mt-1.5 leading-relaxed text-muted">{d}</p></li>)}</ol>
+      </Section>
+      <EnquiryBand title="Have a system that needs to join up?" body="Tell us what you run and where the handover breaks." product="project" />
     </>
   );
 }

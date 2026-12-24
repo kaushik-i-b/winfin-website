@@ -3,7 +3,7 @@ import { site } from "./site";
 
 /**
  * Absolute URL on the configured site URL (which may include a subpath, e.g.
- * https://kaushik-i-b.github.io/winfin-website). Paths keep their trailing slash.
+ * https://example.github.io/winfin-website). Paths keep their trailing slash.
  */
 export function absoluteUrl(path = "/") {
   return `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
@@ -15,13 +15,13 @@ type PageMeta = {
   description: string;
   /** Path with a trailing slash, e.g. "/saakshi/". */
   path: string;
-  /** Social preview image route. Defaults to the site-wide Saakshi image. */
+  /** Social preview image route. Defaults to the site-wide Winfin image. */
   image?: { path: string; alt: string };
 };
 
 const defaultImage = {
-  path: "/og/saakshi.png",
-  alt: "Saakshi by Winfin Technologies: every recovery call, evidence your team can review.",
+  path: "/og/winfin.png",
+  alt: "Winfin Technologies: intelligent infrastructure for the future of finance.",
 };
 
 /** Unique title, description, self-referencing canonical and social tags for a page. */

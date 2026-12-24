@@ -30,7 +30,7 @@ jobs:
         env:
           # Set as repository variables (Settings → Secrets and variables → Actions → Variables).
           # On winfintechnologies.com: SITE_URL=https://winfintechnologies.com, BASE_PATH unset, ALLOW_INDEXING=true.
-          # On github.io:            SITE_URL=https://kaushik-i-b.github.io/winfin-website, BASE_PATH=/winfin-website, ALLOW_INDEXING=false.
+          # On github.io:            SITE_URL=https://<account>.github.io/winfin-website, BASE_PATH=/winfin-website, ALLOW_INDEXING=false.
           NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://winfintechnologies.com' }}
           NEXT_PUBLIC_BASE_PATH: ${{ vars.BASE_PATH }}
           ALLOW_INDEXING: ${{ vars.ALLOW_INDEXING || 'true' }}

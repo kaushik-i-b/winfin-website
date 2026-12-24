@@ -3,62 +3,78 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Glyph } from "./glyph";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
-import { nav, pilotHref } from "@/lib/site";
+import { nav, type NavGroup } from "@/lib/nav";
+import { demoHref } from "@/lib/site";
+
+const strip = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
+
+const chevron = (
+  <svg viewBox="0 0 10 10" aria-hidden="true" className="h-2.5 w-2.5 transition-transform group-aria-expanded:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M1.5 3.5L5 7l3.5-3.5" /></svg>
+);
 
 export function SiteHeader() {
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const pathname = strip(usePathname());
+  const [menu, setMenu] = useState<string | null>(null);
+  const [mobile, setMobile] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // Close the menu whenever the route changes.
+  // Close everything when the route changes.
   const [lastPath, setLastPath] = useState(pathname);
   if (lastPath !== pathname) {
     setLastPath(pathname);
-    setOpen(false);
+    setMenu(null);
+    setMobile(false);
   }
 
+  // Desktop menus: close on Escape (returning focus) and on outside press.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!menu) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      headerRef.current?.querySelector<HTMLElement>('nav button[aria-expanded="true"]')?.focus();
+      setMenu(null);
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setMenu(null);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [menu]);
 
+  // Mobile menu: lock scroll, keep focus inside, close on Escape or resize.
   useEffect(() => {
-    if (!open) return;
+    if (!mobile) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    panelRef.current?.querySelector<HTMLElement>("a")?.focus();
-
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setOpen(false);
+        setMobile(false);
         toggleRef.current?.focus();
       }
-      // Keep focus inside the open menu (toggle button + panel links).
-      if (e.key === "Tab" && panelRef.current) {
-        const items = [
-          toggleRef.current,
-          ...panelRef.current.querySelectorAll<HTMLElement>("a"),
-        ].filter(Boolean) as HTMLElement[];
-        const first = items[0];
-        const last = items[items.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
+      if (e.key !== "Tab" || !panelRef.current) return;
+      const items = [toggleRef.current, ...panelRef.current.querySelectorAll<HTMLElement>("a, summary")].filter(
+        (el): el is HTMLElement => !!el && el.getClientRects().length > 0,
+      );
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
-    const onResize = () => {
-      if (window.innerWidth >= 1024) setOpen(false);
-    };
+    const onResize = () => window.innerWidth >= 1130 && setMobile(false);
     document.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     return () => {
@@ -66,124 +82,111 @@ export function SiteHeader() {
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
     };
-  }, [open]);
+  }, [mobile]);
 
-  // Exact page match only (so /saakshi/pilot/ marks "Saakshi pilot", not "Saakshi").
-  // Section links (with #) are never marked as the current page.
-  const strip = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
-  const isActive = (href: string) => !href.includes("#") && strip(pathname) === strip(href);
-  const close = () => setOpen(false);
-  // On the Vaani and Nexus pages, pilot buttons lead to that product's enquiry.
-  const pilot =
-    { "/vaani": { name: "Vaani", href: "/contact/?topic=vaani" }, "/nexus": { name: "Nexus", href: "/contact/?topic=nexus" } }[strip(pathname)] ??
-    { name: "Saakshi", href: pilotHref };
+  const isCurrent = (href: string) => pathname === strip(href);
+  const inGroup = (g: NavGroup) => (g.href ? isCurrent(g.href) : !!g.links?.some((l) => pathname.startsWith(strip(l.href))));
+  const item = "group inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 text-[0.92rem] font-medium transition-colors xl:px-3";
 
   return (
-    <header
-      className={`sticky top-0 z-50 h-[var(--header-h)] border-b bg-surface/95 backdrop-blur-md transition-shadow duration-300 ${
-        scrolled || open ? "border-line shadow-[0_1px_8px_rgba(16,24,39,0.06)]" : "border-line"
-      }`}
-    >
-      <div className="mx-auto flex h-full w-full max-w-[1240px] items-center justify-between gap-6 px-5 sm:px-8">
+    <header ref={headerRef} className="site sticky top-0 z-50 h-[var(--header-h)] border-b border-line bg-surface">
+      <div className="mx-auto flex h-full w-full max-w-[1240px] items-center justify-between gap-4 px-5 sm:px-8">
         <Logo />
 
-        <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`relative rounded-md px-3 py-2 text-[0.95rem] font-medium transition-colors ${
-                    isActive(item.href) ? "text-accent" : "text-muted hover:text-ink"
-                  }`}
+        <nav aria-label="Primary" className="hidden min-[1130px]:block">
+          <ul className="flex items-center">
+            {nav.map((g) => {
+              const open = menu === g.label;
+              const tone = inGroup(g) || open ? "text-accent" : "text-ink hover:text-accent";
+              if (!g.links) {
+                return (
+                  <li key={g.label}>
+                    <Link href={g.href!} aria-current={isCurrent(g.href!) ? "page" : undefined} className={`${item} ${tone}`}>{g.label}</Link>
+                  </li>
+                );
+              }
+              const rich = g.links.some((l) => l.note);
+              return (
+                <li
+                  key={g.label}
+                  className="relative"
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget) && e.relatedTarget) setMenu((m) => (m === g.label ? null : m));
+                  }}
                 >
-                  {item.label}
-                  {isActive(item.href) && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-3 -bottom-[0.95rem] h-0.5 rounded-full bg-accent"
-                    />
-                  )}
-                </Link>
-              </li>
-            ))}
+                  <button type="button" aria-expanded={open} aria-controls={`menu-${g.label}`} onClick={() => setMenu(open ? null : g.label)} className={`${item} ${tone}`}>
+                    {g.label}
+                    {chevron}
+                  </button>
+                  <div
+                    id={`menu-${g.label}`}
+                    hidden={!open}
+                    className={`absolute left-0 top-[calc(100%+0.8rem)] border border-line border-t-2 border-t-accent bg-surface shadow-panel ${rich ? "w-[23rem]" : "w-[17rem]"}`}
+                  >
+                    <ul className="py-2">
+                      {g.links.map((l) => (
+                        <li key={l.href}>
+                          <Link href={l.href} onClick={() => setMenu(null)} aria-current={isCurrent(l.href) ? "page" : undefined} className="flex gap-3.5 px-5 py-2.5 transition-colors hover:bg-accent-soft aria-[current=page]:bg-accent-soft">
+                            {g.label === "Products" && (l.product ? <Glyph id={l.product} className="mt-0.5 h-5 w-5" /> : <span aria-hidden="true" className="w-5 shrink-0" />)}
+                            <span>
+                              <span className="block text-[0.95rem] font-medium text-ink">{l.label}</span>
+                              {l.note && <span className="block text-sm text-muted">{l.note}</span>}
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link
-            href={pilot.href}
-            className="hidden min-h-10 items-center rounded-lg bg-accent px-4 text-[0.95rem] font-medium text-on-accent transition-colors hover:bg-accent-hover sm:inline-flex"
-          >
-            Discuss a pilot
+          <Link href={demoHref} className="hidden h-10 items-center whitespace-nowrap rounded-lg bg-accent px-4 text-[0.92rem] font-medium text-on-accent transition-colors hover:bg-accent-hover sm:inline-flex">
+            Request a demo
           </Link>
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line text-ink lg:hidden"
-            aria-expanded={open}
+            aria-expanded={mobile}
             aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setMobile((v) => !v)}
+            className="inline-flex h-10 items-center rounded-lg border border-line-strong px-3 text-[0.92rem] font-medium min-[1130px]:hidden"
           >
-            <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-              {open ? (
-                <path d="M6 6l12 12M18 6L6 18" />
-              ) : (
-                <path d="M4 8h16M4 16h16" />
-              )}
-            </svg>
+            {mobile ? "Close" : "Menu"}
           </button>
         </div>
       </div>
 
-      <div
-        id="mobile-menu"
-        ref={panelRef}
-        hidden={!open}
-        className="absolute inset-x-0 top-full h-[calc(100dvh-var(--header-h))] overflow-y-auto overscroll-contain border-t border-line bg-surface lg:hidden"
-      >
-        <nav aria-label="Mobile" className="px-5 pb-10 pt-2">
-          <ul className="divide-y divide-line border-b border-line">
-            <li>
-              <Link href="/" onClick={close} aria-current={pathname === "/" ? "page" : undefined} className="flex items-center justify-between py-4 text-xl font-medium">
-                Home
-              </Link>
-            </li>
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={close}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`flex items-center justify-between py-4 text-xl font-medium ${
-                    isActive(item.href) ? "text-accent" : "text-ink"
-                  }`}
-                >
-                  {item.label}
-                  <span aria-hidden="true" className="text-subtle">→</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8 grid gap-3">
-            <Link
-              href={pilot.href}
-              onClick={close}
-              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-5 font-medium text-on-accent hover:bg-accent-hover"
-            >
-              Discuss a {pilot.name} pilot
-            </Link>
-            <Link
-              href="/contact/?topic=project"
-              onClick={close}
-              className="inline-flex min-h-12 items-center justify-center rounded-lg border border-line-strong px-5 font-medium text-ink"
-            >
-              Discuss a software project
-            </Link>
-          </div>
+      <div id="mobile-menu" ref={panelRef} hidden={!mobile} className="absolute inset-x-0 top-full h-[calc(100dvh-var(--header-h))] overflow-y-auto overscroll-contain bg-surface min-[1130px]:hidden">
+        <nav aria-label="Mobile" className="px-5 pb-12 pt-2 sm:px-8">
+          {nav.map((g) =>
+            g.links ? (
+              <details key={g.label} name="mobile-nav" className="group border-b border-line">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between font-display text-lg font-medium [&::-webkit-details-marker]:hidden">
+                  {g.label}
+                  <svg viewBox="0 0 10 10" aria-hidden="true" className="h-3 w-3 text-subtle transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M1.5 3.5L5 7l3.5-3.5" /></svg>
+                </summary>
+                <ul className="pb-4">
+                  {g.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} onClick={() => setMobile(false)} aria-current={isCurrent(l.href) ? "page" : undefined} className="flex min-h-11 items-center gap-3 text-muted aria-[current=page]:text-accent">
+                        {l.product && <Glyph id={l.product} className="h-5 w-5" />}
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : (
+              <Link key={g.label} href={g.href!} onClick={() => setMobile(false)} className="flex min-h-14 items-center border-b border-line font-display text-lg font-medium">{g.label}</Link>
+            ),
+          )}
+          <Link href={demoHref} onClick={() => setMobile(false)} className="mt-6 flex min-h-12 items-center justify-center rounded-lg bg-accent font-medium text-on-accent">Request a demo</Link>
+          <Link href="/contact/" onClick={() => setMobile(false)} className="mt-3 flex min-h-12 items-center justify-center rounded-lg border border-line-strong font-medium">Contact us</Link>
         </nav>
       </div>
     </header>

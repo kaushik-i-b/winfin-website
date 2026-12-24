@@ -60,12 +60,12 @@ export function InvestigationExample() {
   return (
     <div className="grid gap-6 lg:grid-cols-[0.8fr_1.4fr] lg:gap-10">
       {/* Complaint */}
-      <div className="lg:sticky lg:top-28 lg:self-start">
+      <div className="lg:sticky lg:top-24 lg:self-start">
         <article className="rounded-xl border border-line bg-surface p-6 sm:p-7" aria-labelledby={`${id}-complaint`}>
           <p className="font-medium text-xs text-subtle">
             Borrower complaint · fictional example
           </p>
-          <h3 id={`${id}-complaint`} className="mt-3 text-xl font-medium leading-snug">
+          <h3 id={`${id}-complaint`} className="mt-3 font-display text-xl font-medium leading-snug">
             “The agent threatened to call my employer and tell them about my loan.”
           </h3>
           <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-ink/10 pt-5 text-sm">
@@ -113,7 +113,7 @@ export function InvestigationExample() {
                     : "border-line bg-surface text-ink hover:border-accent"
                 }`}
               >
-                <span className={`text-xs font-medium ${selected ? "text-on-accent/80" : "text-accent"}`}>
+                <span className={`text-xs font-medium ${selected ? "text-on-accent" : "text-accent"}`}>
                   Step {i + 1}
                 </span>
                 <span className="text-[0.92rem] font-medium leading-tight">{s.label}</span>
@@ -161,7 +161,7 @@ export function InvestigationExample() {
 function StepIntro({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h4 className="text-lg font-semibold">{title}</h4>
+      <h4 className="font-display text-lg font-semibold">{title}</h4>
       <p className="mt-2 max-w-xl text-[0.95rem] leading-relaxed text-muted">{children}</p>
     </div>
   );
@@ -180,7 +180,7 @@ function FindStep() {
         <span className="font-mono text-sm">LN-DEMO-7734</span>
         <span className="ml-auto font-medium text-xs text-subtle">3 calls</span>
       </div>
-      <div className="mt-3 overflow-x-auto">
+      <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label="Calls found">
         <table className="w-full min-w-[34rem] whitespace-nowrap text-left text-sm">
           <caption className="sr-only">Calls found for loan reference LN-DEMO-7734 (fictional)</caption>
           <thead>
@@ -307,7 +307,7 @@ function ListenStep() {
           })}
           <span className="absolute inset-y-[-8px] w-0.5 rounded bg-ink" style={{ left: `${pct}%` }} />
         </div>
-        <div className="mt-2 flex justify-between font-mono text-[0.64rem] text-subtle">
+        <div className="mt-2 flex justify-between font-mono text-xs text-subtle">
           <span>00:00</span>
           <span className="text-risk">Passage 03:05–03:25</span>
           <span>05:48</span>

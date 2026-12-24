@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { allowIndexing, site } from "@/lib/site";
@@ -8,23 +8,46 @@ import { JsonLd } from "@/components/json-ld";
 import { absoluteUrl, orgId, websiteId } from "@/lib/seo";
 import "./globals.css";
 
-const sans = Instrument_Sans({
-  variable: "--font-instrument-sans",
-  subsets: ["latin"],
+// Fonts are self-hosted (OFL, see src/fonts/LICENSE.txt), so the build and the
+// visitor's browser never contact a third-party font service.
+const inter = localFont({ src: "../fonts/inter-var.woff2", weight: "400 700", variable: "--font-inter", display: "swap" });
+const plexSans = localFont({
+  src: [
+    { path: "../fonts/plex-sans-500.woff2", weight: "500" },
+    { path: "../fonts/plex-sans-600.woff2", weight: "600" },
+  ],
+  variable: "--font-plex-sans",
   display: "swap",
 });
+const plexMono = localFont({ src: "../fonts/plex-mono-400.woff2", weight: "400", variable: "--font-plex-mono", display: "swap", preload: false });
 
-const mono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
+/**
+ * GitHub Pages can't send security headers, so the policies that work from a
+ * <meta> tag are set here. Next's static export needs inline scripts.
+ */
+const formOrigin = (() => {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? "").origin;
+  } catch {
+    return "";
+  }
+})();
+const csp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  `connect-src 'self' ${formOrigin}`.trim(),
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Saakshi AI Recovery Call Review | Winfin Technologies",
+    default: "Winfin Technologies | AI Software for Banks, NBFCs and Lenders",
     template: "%s | Winfin Technologies",
   },
   description: site.description,
@@ -39,13 +62,14 @@ export const metadata: Metadata = {
     locale: "en_IN",
   },
   twitter: { card: "summary_large_image" },
+  referrer: "strict-origin-when-cross-origin",
   formatDetection: { telephone: false, email: false, address: false },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f8fa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b111d" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#101a2d" },
   ],
   colorScheme: "light dark",
 };
@@ -59,8 +83,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en-IN"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${sans.variable} ${mono.variable} h-full antialiased`}
+      className={`${inter.variable} ${plexSans.variable} ${plexMono.variable} h-full antialiased`}
     >
+      {process.env.NODE_ENV === "production" && (
+        <head>
+          <meta httpEquiv="Content-Security-Policy" content={csp} />
+        </head>
+      )}
       <body className="flex min-h-full flex-col">
         {/* Apply a saved Light/Dark choice before the page renders (no flash). */}
         <Script id="theme-preference" strategy="beforeInteractive">
@@ -78,6 +107,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 email: site.email,
                 telephone: site.phoneHref,
                 description: site.description,
+                slogan: site.tagline,
                 address: { "@type": "PostalAddress", addressCountry: "IN" },
               },
               {

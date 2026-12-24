@@ -2,8 +2,8 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqList } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
 import { OppunaVisual } from "@/components/oppuna-visual";
-import { ButtonLink, Container, Eyebrow, PageHeader } from "@/components/ui";
-import type { Faq } from "@/lib/saakshi";
+import type { Faq } from "@/components/faq";
+import { ButtonLink, Container, PageHeader } from "@/components/ui";
 import { oppunaLinks } from "@/lib/site";
 import { absoluteUrl, orgId, pageMetadata } from "@/lib/seo";
 
@@ -80,9 +80,7 @@ export default function OppunaPage() {
         }}
       />
       <PageHeader
-        breadcrumbs={<Breadcrumbs items={[{ name: "Oppuna", path: "/oppuna/" }]} />}
-        eyebrow="Oppuna · Available on Android"
-        eyebrowClassName="text-lavender"
+        breadcrumbs={<Breadcrumbs items={[{ name: "Products", path: "/products/" }, { name: "Oppuna", path: "/oppuna/" }]} />}
         title={
           <>
             Oppuna: an offline AI wellness journal{" "}
@@ -93,19 +91,18 @@ export default function OppunaPage() {
           <p>
             Oppuna is a privacy-first wellness companion from Winfin
             Technologies. Its on-device AI helps you reflect, journal and track
-            your mood without sending your personal entries anywhere.
+            your mood, and your entries stay on your phone. It is a
+            consumer product, separate from our finance software.
           </p>
         }
       >
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={oppunaLinks.play} variant="lavender">Get it on Google Play</ButtonLink>
-          <ButtonLink href={oppunaLinks.website} variant="secondary">Visit oppuna.com</ButtonLink>
-        </div>
+        <ButtonLink href={oppunaLinks.play} variant="lavender">Get it on Google Play</ButtonLink>
+        <ButtonLink href={oppunaLinks.website} variant="secondary">Visit oppuna.com</ButtonLink>
       </PageHeader>
 
       {/* ======================= OPPUNA ======================= */}
       <section id="features" aria-labelledby="oppuna-heading" className="bg-canvas">
-        <Container className="relative grid items-center gap-16 py-20 sm:py-24 lg:grid-cols-[1.15fr_1fr]">
+        <Container className="relative grid items-center gap-16 py-14 sm:py-20 lg:grid-cols-[1.15fr_1fr]">
           <div>
             <div className="flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-1.5 rounded-md bg-lavender-soft px-2 py-0.5 text-[0.8rem] font-medium text-lavender">
@@ -114,7 +111,7 @@ export default function OppunaPage() {
               </span>
               <span className="text-sm text-subtle">Consumer · Wellbeing</span>
             </div>
-            <h2 id="oppuna-heading" className="mt-5 text-3xl font-medium leading-[1.15] tracking-[-0.02em] sm:text-[2.5rem] sm:leading-[1.1]">
+            <h2 id="oppuna-heading" className="mt-5 font-display text-[1.75rem] font-medium leading-[1.2] tracking-[-0.012em] sm:text-[2.2rem]">
               Reflect, journal and track your mood,{" "}
               privately.
             </h2>
@@ -180,10 +177,9 @@ export default function OppunaPage() {
       </section>
 
       <section id="faq" aria-labelledby="faq-heading" className="border-t border-line">
-        <Container className="grid gap-12 py-20 sm:py-24 lg:grid-cols-[0.7fr_1.3fr]">
+        <Container className="grid gap-12 py-14 sm:py-20 lg:grid-cols-[0.7fr_1.3fr]">
           <div>
-            <Eyebrow className="text-lavender">FAQ</Eyebrow>
-            <h2 id="faq-heading" className="mt-3 text-3xl font-medium leading-[1.15] tracking-[-0.02em] sm:text-[2.5rem] sm:leading-[1.1]">
+            <h2 id="faq-heading" className="mt-3 font-display text-[1.75rem] font-medium leading-[1.2] tracking-[-0.012em] sm:text-[2.2rem]">
               About Oppuna.
             </h2>
           </div>

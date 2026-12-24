@@ -1,32 +1,25 @@
 import Link from "next/link";
 
-/** Winfin mark: a cobalt tile with the W stroke. */
-export function LogoMark({ className = "" }: { className?: string }) {
+/**
+ * Winfin mark: a W drawn as three ledger bars, the last one rising.
+ * The same slanted bar is the basis of the product glyphs in glyph.tsx.
+ */
+export function LogoMark({ className = "", onDark = false }: { className?: string; onDark?: boolean }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={className} fill="none">
-      <rect width="32" height="32" rx="7" fill="var(--color-accent)" />
-      <path
-        d="M7.5 11l4.2 10.5L16 13.2l4.3 8.3L24.5 11"
-        stroke="var(--color-on-accent)"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg viewBox="0 0 34 28" aria-hidden="true" className={className}>
+      <path d="M1 6h6.4l4.4 22H5.4z" fill={onDark ? "#fff" : "var(--color-ink)"} />
+      <path d="M13.2 28h6.4l3-15h-6.4z" fill={onDark ? "#fff" : "var(--color-ink)"} />
+      <path d="M21 28h6.4L33.2 0h-6.4z" fill={onDark ? "var(--color-accent-on-navy)" : "var(--color-accent)"} />
     </svg>
   );
 }
 
-export function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
+export function Logo() {
   return (
-    <Link
-      href="/"
-      className={`inline-flex items-center gap-2.5 rounded-md ${tone === "dark" ? "text-white" : "text-ink"}`}
-      aria-label="Winfin Technologies — home"
-    >
-      <LogoMark className="h-8 w-8" />
-      <span className="text-[1.05rem] font-semibold tracking-[-0.01em]">
-        Winfin
-        <span className={`ml-1 font-normal ${tone === "dark" ? "text-on-navy" : "text-muted"}`}>Technologies</span>
+    <Link href="/" aria-label="Winfin Technologies, home" className="inline-flex shrink-0 items-center gap-3 text-ink">
+      <LogoMark className="h-6 w-auto" />
+      <span className="font-display text-[1.1rem] font-semibold leading-none">
+        Winfin <span className="font-medium text-muted max-[380px]:sr-only">Technologies</span>
       </span>
     </Link>
   );

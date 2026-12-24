@@ -1,59 +1,6 @@
-import type { ReactNode } from "react";
+import type { Faq } from "@/components/faq";
 
-// Shared Saakshi content. Saakshi is in development: describe capabilities as
-// planned or proposed until they are confirmed with pilot customers.
-
-export type Stage = "pilot" | "planned";
-export const workflow: { title: string; body: string; stage: Stage; note?: string; icon: ReactNode }[] = [
-  {
-    title: "Import recordings",
-    body: "Bring in recordings from the calling systems your teams and agencies already use.",
-    stage: "pilot",
-    note: "Bulk upload in pilot · Direct integrations planned",
-    icon: <path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14" />,
-  },
-  {
-    title: "Transcribe and search",
-    body: "Turn each call into a timestamped transcript, searchable by loan reference, agent, date or phrase.",
-    stage: "pilot",
-    icon: (
-      <>
-        <circle cx="10.5" cy="10.5" r="5.5" />
-        <path d="M15 15l4.5 4.5M8 9h5M8 12h3" />
-      </>
-    ),
-  },
-  {
-    title: "Surface potential issues",
-    body: "Mark passages that may need attention, such as threats, abusive language or disclosure to third parties, and calls outside agreed hours.",
-    stage: "pilot",
-    icon: <path d="M6 20V5M6 5h11l-2 3.5L17 12H6" />,
-  },
-  {
-    title: "Review alongside the audio",
-    body: "Open each marked passage at its timestamp, read it in context and play the original recording.",
-    stage: "pilot",
-    icon: <path d="M4 12h1.5M7.5 8v8M11 5v14M14.5 9v6M18 7v10M20.5 12H20" />,
-  },
-  {
-    title: "Confirm or dismiss",
-    body: "A reviewer decides on every finding and adds a note. Saakshi suggests; people decide.",
-    stage: "pilot",
-    icon: (
-      <>
-        <circle cx="12" cy="12" r="8" />
-        <path d="M8.5 12.2l2.4 2.3 4.6-4.9" />
-      </>
-    ),
-  },
-  {
-    title: "Export and track",
-    body: "Export reviewed findings as reports, and follow findings over time at agency level.",
-    stage: "pilot",
-    note: "Report export in pilot · Agency-level tracking planned",
-    icon: <path d="M5 19V11M10 19V6M15 19v-9M20 19V4" />,
-  },
-];
+// Saakshi is in development. Keep answers in line with what is built.
 
 export const pilotScope = [
   ["Bulk recording upload", "Upload a batch of recordings from your existing system. No integration work needed to start."],
@@ -63,9 +10,6 @@ export const pilotScope = [
   ["Human review", "Your reviewers confirm or dismiss each finding, with notes, alongside the audio."],
   ["Report export", "Export reviewed findings for internal reporting and complaint files."],
 ];
-
-
-export type Faq = { q: string; a: string };
 
 /** Buyer questions shown on /saakshi/. Keep answers in line with what is actually built. */
 export const saakshiFaqs: Faq[] = [

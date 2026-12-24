@@ -1,184 +1,66 @@
-import { Breadcrumbs } from "@/components/breadcrumbs";
+import { VaaniConversation } from "@/components/demo/vaani-conversation";
 import { FaqList } from "@/components/faq";
-import { JsonLd } from "@/components/json-ld";
-import { ButtonLink, Container, Eyebrow, PageHeader } from "@/components/ui";
-import { VaaniCall } from "@/components/vaani-call";
-import type { Faq } from "@/lib/saakshi";
-import { mail } from "@/lib/site";
-import { absoluteUrl, orgId, pageMetadata } from "@/lib/seo";
+import { CapabilitySection, EnquiryBand, ProductHeader } from "@/components/product-page";
+import { ProductShot } from "@/components/product-shot";
+import { SentencePath } from "@/components/sentence-path";
+import { ButtonLink, Section, SectionHead } from "@/components/ui";
+import { vaaniFaqs } from "@/lib/faqs";
+import { products } from "@/lib/products";
+import { pageMetadata } from "@/lib/seo";
 
-// Vaani is in development. Keep claims in line with IMPLEMENTATION_STATUS.md
-// in the winfin-vaani repository.
+// Keep claims in line with the implementation status in the Vaani repository.
 
-const title = "Vaani: Multilingual AI Voice Agent for Loan Sales | Winfin";
-const description =
-  "Vaani is an AI voice agent in development for Indian banks and NBFCs. It handles loan enquiry calls in Hindi, Kannada, Gujarati, Marathi and Indian English.";
+const title = "Vaani: AI Voice Agents for Financial Institutions | Winfin";
+const description = "Vaani is a multilingual AI voice agent in development for banks and NBFCs. It handles loan conversations in Hindi, Kannada, Gujarati, Marathi and English.";
+export const metadata = pageMetadata({ title, description, path: "/vaani/", image: { path: "/og/vaani.png", alt: "Vaani by Winfin: loan conversations in your customer’s language." } });
 
-export const metadata = pageMetadata({
-  title,
-  description,
-  path: "/vaani/",
-  image: { path: "/og/vaani.png", alt: "Vaani by Winfin Technologies: loan conversations in your customer’s language." },
-});
-
-const h2 = "mt-3 text-3xl font-medium leading-[1.15] tracking-[-0.02em] sm:text-[2.5rem] sm:leading-[1.1]";
-
-const features = [
-  {
-    title: "Speaks the way customers do",
-    body: "Hindi, Kannada, Gujarati, Marathi and Indian English, including mixed speech, mid-call language switches and amounts in lakh and crore.",
-  },
-  {
-    title: "Qualifies the enquiry",
-    body: "Collects the loan need, income and existing EMIs, and links each detail to what the customer said.",
-  },
-  {
-    title: "Calculates, never guesses",
-    body: "EMI and preliminary eligibility come from fixed calculators and your product rules. Every figure is described as indicative.",
-  },
-  {
-    title: "Knows when to hand over",
-    body: "Answers common objections, books a callback, or queues a priority call from your team when a customer asks for a person.",
-  },
-];
-
-const controls = [
-  {
-    title: "Before the call",
-    points: [
-      "Checks for recorded consent and opt-outs",
-      "Keeps to calling hours and contact limits",
-      "Refuses the call if any check fails",
-    ],
-  },
-  {
-    title: "During the call",
-    points: [
-      "Says it is an AI at the start, in the customer’s language",
-      "Checks every sentence against policy before it is spoken",
-      "Never asks for an OTP, PIN or CVV, and never promises approval",
-    ],
-  },
-  {
-    title: "After the call",
-    points: [
-      "Produces a summary with needs, objections and follow-ups",
-      "Keeps a tamper-evident log of each step",
-      "Exports records for your compliance team",
-    ],
-  },
-];
-
-const faqs: Faq[] = [
-  {
-    q: "Is Vaani available now?",
-    a: "Vaani is in development. The product runs end to end in simulation, and testing on live phone calls comes next. We are speaking with banks and NBFCs interested in an early pilot.",
-  },
-  {
-    q: "Does Vaani tell customers they are speaking to an AI?",
-    a: "Yes. Vaani identifies itself as an AI voice assistant at the start of the call, in the customer’s language. That line is fixed wording and cannot be skipped or interrupted.",
-  },
-  {
-    q: "Can Vaani approve a loan?",
-    a: "No. It gives indicative EMIs and a preliminary view of eligibility. The lender makes every credit decision.",
-  },
-  {
-    q: "What happens if a customer asks not to be called?",
-    a: "Vaani ends the pitch, closes the call politely and adds the number to the opt-out list, which is checked before every later call.",
-  },
-  {
-    q: "Does Vaani make a lender compliant with RBI or TRAI rules?",
-    a: "No product can do that alone. Vaani applies the controls you configure. Your compliance team should review the scripts, consent process and current regulations before any production use.",
-  },
-  {
-    q: "How is Vaani different from Saakshi?",
-    a: "Vaani holds loan sales conversations with customers. Saakshi reviews recordings of recovery calls that have already taken place.",
-  },
-];
+const phases = [
+  ["Before the call", ["Checks recorded consent and opt-outs", "Keeps to calling hours and contact limits", "Refuses the call if any check fails"]],
+  ["During the call", ["Says it is an AI, in the customer’s language", "Never asks for an OTP, PIN or CVV", "Never promises an approval or invents a rate"]],
+  ["After the call", ["Writes a summary with needs, objections and next steps", "Seals each step into a tamper-evident record", "Exports the record for your compliance team"]],
+] as const;
 
 export default function VaaniPage() {
   return (
     <>
-      <JsonLd
-        data={{
-          "@type": "WebPage",
-          "@id": `${absoluteUrl("/vaani/")}#webpage`,
-          url: absoluteUrl("/vaani/"),
-          name: title,
-          description,
-          publisher: { "@id": orgId },
-        }}
-      />
-      <PageHeader
-        breadcrumbs={<Breadcrumbs items={[{ name: "Vaani", path: "/vaani/" }]} />}
-        eyebrow="Vaani · In development · Pilot enquiries welcome"
-        title="Loan conversations in your customer’s language."
-        lede={
-          <p>
-            Vaani is an AI voice agent being developed for Indian banks and
-            NBFCs. It talks to customers about loans in five languages, answers
-            their questions and passes interested customers to your team.
-          </p>
-        }
-      >
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={mail.vaani}>Discuss a Vaani pilot</ButtonLink>
-          <ButtonLink href="#example" variant="secondary" arrow={false}>See a sample call</ButtonLink>
+      <ProductHeader product={products.vaani} title={title} description={description}>
+        <ButtonLink href="#example" variant="secondary">Read a sample call</ButtonLink>
+      </ProductHeader>
+      <Section id="example" labelledBy="example-heading">
+        <SectionHead id="example-heading" title="From first hello to a booked callback.">
+          <p>These five calls came from Vaani’s own conversation engine, running its test scenarios. Customers and lenders are fictional, and no phone call was made.</p>
+        </SectionHead>
+        <div className="mt-8"><VaaniConversation /></div>
+      </Section>
+      <Section tone="surface" labelledBy="path-heading">
+        <SectionHead id="path-heading" title="The model never does the maths.">
+          <p>Most of a Vaani call uses approved wording and ordinary code. If a language model is switched on, it only helps phrase flexible sentences, and each one is checked before it is spoken.</p>
+        </SectionHead>
+        <div className="mt-10"><SentencePath /></div>
+      </Section>
+      <Section id="controls" tone="navy" labelledBy="controls-heading">
+        <h2 id="controls-heading" className="max-w-[24ch] font-display text-[1.75rem] font-medium leading-[1.2] sm:text-[2.2rem]">Written with a bank’s compliance team in mind.</h2>
+        <div className="mt-10 grid gap-10 lg:grid-cols-3">
+          {phases.map(([t, points]) => (
+            <div key={t}>
+              <h3 className="font-display text-lg font-semibold">{t}</h3>
+              <ul className="mt-3 divide-y divide-navy-line border-y border-navy-line text-on-navy">{points.map((p) => <li key={p} className="py-3 leading-relaxed">{p}</li>)}</ul>
+            </div>
+          ))}
         </div>
-      </PageHeader>
-
-      <section id="example" aria-labelledby="example-heading">
-        <Container className="py-20 sm:py-24">
-          <h2 id="example-heading" className={`max-w-3xl ${h2}`}>From first hello to a booked callback.</h2>
-          <div className="mt-10"><VaaniCall /></div>
-          <ul className="mt-14 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-            {features.map((f) => (
-              <li key={f.title} className="border-t-2 border-accent/30 pt-4">
-                <h3 className="text-lg font-semibold">{f.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted">{f.body}</p>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      <section id="controls" aria-labelledby="controls-heading" className="on-navy border-y border-navy-line bg-navy text-white">
-        <Container className="py-20 sm:py-24">
-          <Eyebrow className="text-accent-on-navy">Controls</Eyebrow>
-          <h2 id="controls-heading" className={`max-w-3xl ${h2}`}>Designed for a bank’s compliance team, too.</h2>
-          <ul className="mt-12 grid gap-4 lg:grid-cols-3">
-            {controls.map((c) => (
-              <li key={c.title} className="rounded-xl border border-navy-line bg-navy-2 p-7">
-                <h3 className="text-lg font-semibold">{c.title}</h3>
-                <ul className="mt-4 space-y-3 text-on-navy">
-                  {c.points.map((p) => (
-                    <li key={p} className="flex gap-3 leading-relaxed">
-                      <svg viewBox="0 0 16 16" aria-hidden="true" className="mt-1.5 h-4 w-4 flex-none text-accent-on-navy" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3.5 8.5l3 3 6-7" /></svg>
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-10 max-w-3xl text-sm leading-relaxed text-on-navy">
-            Vaani applies configured controls. It does not certify compliance
-            with any regulation, and has not been approved or endorsed by any
-            regulator.
-          </p>
-        </Container>
-      </section>
-
-      <section id="faq" aria-labelledby="faq-heading">
-        <Container className="grid gap-12 py-20 sm:py-24 lg:grid-cols-[0.7fr_1.3fr]">
-          <div>
-            <Eyebrow className="text-accent">FAQ</Eyebrow>
-            <h2 id="faq-heading" className={h2}>About Vaani.</h2>
-            <div className="mt-8"><ButtonLink href="/contact/?topic=vaani" variant="secondary">Ask us a question</ButtonLink></div>
-          </div>
-          <FaqList items={faqs} />
-        </Container>
-      </section>
+        <p className="mt-8 max-w-[78ch] text-sm leading-relaxed text-on-navy">Vaani applies the controls you configure. It does not certify compliance with any regulation, and no regulator has approved or endorsed it.</p>
+      </Section>
+      <Section labelledBy="console-heading">
+        <SectionHead id="console-heading" title="Your team sees the whole call.">
+          <p>The transcript, the facts Vaani collected and every check it ran appear side by side. This is the actual console, in simulation mode.</p>
+        </SectionHead>
+        <div className="mt-8"><ProductShot name="vaani-call-studio" alt="Vaani’s Live Call Studio after a simulated Hindi call. The transcript is in the centre, the customer’s declared loan amount, income and calculated EMI are on the right, and the audit events are below." caption="Live Call Studio in simulation mode. The customer and lender are fictional." /></div>
+      </Section>
+      <CapabilitySection product={products.vaani} title="What works today, and what still needs proving."><p>“Built” means covered by automated tests and demonstrated in simulation. It doesn’t mean proven with real customers.</p></CapabilitySection>
+      <Section id="faq" labelledBy="faq-heading">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.9fr] lg:gap-16"><h2 id="faq-heading" className="font-display text-[1.75rem] font-medium leading-[1.2] sm:text-[2.2rem]">Questions about Vaani</h2><FaqList items={vaaniFaqs} /></div>
+      </Section>
+      <EnquiryBand title="Hear how Vaani would explain your loan." body="Tell us the product, the languages and the rules your team works to. We’ll prepare a simulation around them." product="vaani" />
     </>
   );
 }

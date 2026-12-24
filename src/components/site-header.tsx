@@ -68,11 +68,14 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  // Exact page match only (so /saakshi/pilot/ marks "Pilot", not "Saakshi").
+  // Exact page match only (so /saakshi/pilot/ marks "Saakshi pilot", not "Saakshi").
   // Section links (with #) are never marked as the current page.
   const strip = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
   const isActive = (href: string) => !href.includes("#") && strip(pathname) === strip(href);
   const close = () => setOpen(false);
+  // On the Vaani page, pilot buttons lead to a Vaani enquiry.
+  const onVaani = strip(pathname) === "/vaani";
+  const pilotLink = onVaani ? "/contact/?topic=vaani" : pilotHref;
 
   return (
     <header
@@ -110,7 +113,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <Link
-            href={pilotHref}
+            href={pilotLink}
             className="hidden min-h-10 items-center rounded-lg bg-accent px-4 text-[0.95rem] font-medium text-on-accent transition-colors hover:bg-accent-hover sm:inline-flex"
           >
             Discuss a pilot
@@ -166,11 +169,11 @@ export function SiteHeader() {
           </ul>
           <div className="mt-8 grid gap-3">
             <Link
-              href={pilotHref}
+              href={pilotLink}
               onClick={close}
               className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-5 font-medium text-on-accent hover:bg-accent-hover"
             >
-              Discuss a Saakshi pilot
+              Discuss a {onVaani ? "Vaani" : "Saakshi"} pilot
             </Link>
             <Link
               href="/contact/?topic=project"

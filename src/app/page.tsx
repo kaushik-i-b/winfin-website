@@ -360,6 +360,27 @@ export default function Home() {
         <Container className="py-20 sm:py-24">
           <h2 id="more-heading" className="text-2xl font-semibold tracking-[-0.01em]">More from Winfin</h2>
 
+          <article aria-labelledby="vaani-heading" className="reveal mt-6 grid gap-8 rounded-xl border border-line bg-surface p-7 shadow-[inset_4px_0_0_var(--color-accent)] sm:p-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
+            <div>
+              <div className="flex flex-wrap items-center gap-3">
+                <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-lg bg-accent-soft text-sm font-semibold text-accent">V</span>
+                <h3 id="vaani-heading" className="text-2xl font-semibold tracking-[-0.01em]">Vaani</h3>
+                <StatusPill tone="dev">In development</StatusPill>
+              </div>
+              <p className="mt-4 text-lg font-medium">Loan conversations in your customer’s language.</p>
+              <p className="mt-2 max-w-xl leading-relaxed text-muted">
+                Vaani is an AI voice agent for banks and NBFCs. It is designed
+                to talk to customers about loans in Hindi, Kannada, Gujarati,
+                Marathi and Indian English, give indicative EMIs, and book a
+                callback with your team.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+              <ButtonLink href="/vaani/">See how Vaani works</ButtonLink>
+              <ButtonLink href={mail.vaani} variant="secondary">Discuss a Vaani pilot</ButtonLink>
+            </div>
+          </article>
+
           <article aria-labelledby="oppuna-heading" className="reveal mt-6 grid gap-8 rounded-xl border border-line bg-surface p-7 shadow-[inset_4px_0_0_var(--color-lavender)] sm:p-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
             <div>
               <div className="flex flex-wrap items-center gap-3">
@@ -410,7 +431,7 @@ export default function Home() {
             <Eyebrow className="text-accent">About Winfin Technologies</Eyebrow>
             <h2 id="company-heading" className="mt-3 text-3xl font-medium leading-[1.15] tracking-[-0.02em] sm:text-[2.5rem] sm:leading-[1.1]">
               The company developing{" "}
-              Saakshi and Oppuna.
+              Saakshi, Vaani and Oppuna.
             </h2>
             <p className="mt-5 max-w-lg leading-relaxed text-muted">
               {site.name} is an AI and software company based in {site.location}.

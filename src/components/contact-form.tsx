@@ -32,6 +32,7 @@ const subjects: Record<Topic, string> = {
   general: "General enquiry — Winfin Technologies",
   project: "Software project enquiry — Winfin Technologies",
   saakshi: "Saakshi pilot enquiry",
+  vaani: "Vaani pilot enquiry",
   integration: "Saakshi integration enquiry",
   licensing: "Product licensing enquiry — Winfin Technologies",
 };
@@ -272,6 +273,8 @@ export function ContactForm() {
         hint={
           values.topic === "saakshi"
             ? "Your organisation type, approximate call volume, languages and calling system help us scope a pilot."
+            : values.topic === "vaani"
+            ? "Your organisation type, loan products, languages and approximate call volume help us scope a pilot."
             : values.topic === "integration"
               ? "Your platform, how recordings are stored today and what you’d like to explore."
               : values.topic === "project"
@@ -287,7 +290,7 @@ export function ContactForm() {
           onChange={set("message")}
           maxLength={limits.message}
           aria-invalid={!!errors.message}
-          aria-describedby={[errors.message && `${id}-message-error`, (values.topic === "saakshi" || values.topic === "integration" || values.topic === "project") && `${id}-message-hint`].filter(Boolean).join(" ") || undefined}
+          aria-describedby={[errors.message && `${id}-message-error`, (values.topic === "saakshi" || values.topic === "vaani" || values.topic === "integration" || values.topic === "project") && `${id}-message-hint`].filter(Boolean).join(" ") || undefined}
           required
           className={`${inputCls(!!errors.message)} min-h-40 resize-y py-3`}
         />

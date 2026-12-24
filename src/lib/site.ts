@@ -6,7 +6,7 @@ export const site = {
   shortName: "Winfin",
   tagline: "Saakshi — AI call review for lending and collections",
   description:
-    "Winfin Technologies is an India-based AI and software company developing Saakshi, an AI call-review product for lenders, NBFCs and collection agencies, and Oppuna, a private on-device wellness companion.",
+    "Winfin Technologies is an India-based AI and software company developing Saakshi, an AI call-review product for lenders, NBFCs and collection agencies, Vaani, a multilingual AI voice agent for loan sales, and Oppuna, a private on-device wellness companion.",
   /** Production origin, without a trailing slash. NEXT_PUBLIC_SITE_URL overrides it. */
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://winfintechnologies.com").replace(/\/+$/, ""),
   email: "sales@winfintechnologies.com",
@@ -26,9 +26,9 @@ export const allowIndexing = process.env.ALLOW_INDEXING === "true";
 
 export const nav = [
   { href: "/saakshi/", label: "Saakshi" },
-  { href: "/saakshi/#how-it-works", label: "How it works" },
-  { href: "/saakshi/pilot/", label: "Pilot" },
-  { href: "/oppuna/", label: "Other products" },
+  { href: "/saakshi/pilot/", label: "Saakshi pilot" },
+  { href: "/vaani/", label: "Vaani" },
+  { href: "/oppuna/", label: "Oppuna" },
   { href: "/contact/", label: "Contact" },
 ] as const;
 
@@ -63,6 +63,11 @@ export const mail = {
       "Hello Winfin team,\n\nOrganisation:\nWhat we want to build:\nTimeline:\nEngagement type (project / ongoing partnership / licensing):\n\n",
   }),
   saakshi: `mailto:${site.email}?subject=Saakshi%20pilot%20enquiry`,
+  vaani: mailto({
+    subject: "Vaani pilot enquiry",
+    body:
+      "Hello Winfin team,\n\nOrganisation:\nLoan products:\nLanguages needed:\nApproximate monthly calls:\n\n",
+  }),
   integration: mailto({
     subject: "Saakshi integration enquiry",
     body:

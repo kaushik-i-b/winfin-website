@@ -6,7 +6,7 @@ import { ButtonLink, Container, Eyebrow, PageHeader } from "@/components/ui";
 export const metadata = pageMetadata({
   title: "About Winfin Technologies | AI & Software Company in India",
   description:
-    "Winfin Technologies is an AI and software company in India developing Saakshi, AI recovery-call review, and Oppuna, a private on-device wellness app.",
+    "Winfin Technologies is an AI and software company in India developing Saakshi, AI recovery-call review, Vaani, an AI voice agent, and Oppuna, a wellness app.",
   path: "/about/",
 });
 
@@ -38,7 +38,7 @@ export default function AboutPage() {
             account for.
           </>
         }
-        lede="Winfin Technologies is an AI and software company based in India. We are developing Saakshi and Oppuna, and engineer custom systems for organisations."
+        lede="Winfin Technologies is an AI and software company based in India. We are developing Saakshi, Vaani and Oppuna, and engineer custom systems for organisations."
       />
 
       <section className="bg-canvas">
@@ -46,8 +46,8 @@ export default function AboutPage() {
           <div>
             <Eyebrow className="text-accent">The company</Eyebrow>
             <p className="mt-3 text-2xl font-medium leading-snug tracking-[-0.01em] sm:text-[1.75rem]">
-              Winfin is the company developing Saakshi and Oppuna: two products
-              with very different users and a shared standard. They should be
+              Winfin is the company developing Saakshi, Vaani and Oppuna: three
+              products with different users and a shared standard. They should be
               worthy of the trust placed in them.
             </p>
           </div>
@@ -58,6 +58,12 @@ export default function AboutPage() {
               lenders, NBFCs and collection agencies review recorded recovery
               calls, surfacing potential conduct issues so human reviewers can
               document what happened.
+            </p>
+            <p>
+              <strong className="font-semibold text-ink">Vaani</strong>, also in
+              development, is an AI voice agent for banks and NBFCs. It is
+              designed to hold loan sales conversations in five languages and
+              hand interested customers to a person.
             </p>
             <p>
               <strong className="font-semibold text-ink">Oppuna</strong> is a

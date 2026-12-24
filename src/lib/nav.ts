@@ -8,7 +8,7 @@ export const nav: NavGroup[] = [
     label: "Products",
     links: [
       { href: "/saakshi/", label: "Saakshi", note: "Review recovery calls with evidence", product: "saakshi" },
-      { href: "/vaani/", label: "Vaani", note: "AI voice agent for loan conversations", product: "vaani" },
+      { href: "/ojji/", label: "Ojji", note: "AI voice agent for loan conversations", product: "ojji" },
       { href: "/nexus/", label: "Winfin Nexus", note: "Modular operations platform", product: "nexus" },
       { href: "/products/", label: "All products", note: "Compare what each one does, and its status" },
     ],

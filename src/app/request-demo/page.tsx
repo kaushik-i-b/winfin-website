@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Request a Demo | Winfin Technologies",
-  description: "Request a demonstration or pilot discussion for Saakshi, Vaani or Winfin Nexus. For banks, NBFCs, credit cooperatives and collection agencies.",
+  description: "Request a demonstration or pilot discussion for Saakshi, Ojji or Winfin Nexus. For banks, NBFCs, credit cooperatives and collection agencies.",
   path: "/request-demo/",
 });
 

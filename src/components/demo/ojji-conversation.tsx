@@ -1,20 +1,20 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { conversations } from "@/lib/demo/vaani";
+import { conversations } from "@/lib/demo/ojji";
 import { Glyph } from "../glyph";
 import { Illustrative } from "../ui";
 
-export function VaaniConversation() {
+export function OjjiConversation() {
   const [lang, setLang] = useState(0);
   const [english, setEnglish] = useState(true);
   const listRef = useRef<HTMLDivElement>(null);
   const c = conversations[lang];
 
   return (
-    <div role="group" aria-label="Vaani walkthrough" className="overflow-hidden rounded-xl border border-line-strong bg-surface shadow-panel">
+    <div role="group" aria-label="Ojji walkthrough" className="overflow-hidden rounded-xl border border-line-strong bg-surface shadow-panel">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-canvas px-4 py-3 sm:px-5">
-        <p className="flex items-center gap-2.5 font-display font-semibold"><Glyph id="vaani" className="h-5 w-5" />Vaani loan conversation</p>
+        <p className="flex items-center gap-2.5 font-display font-semibold"><Glyph id="ojji" className="h-5 w-5" />Ojji loan conversation</p>
         <Illustrative>Simulated call, fictional customer and lender</Illustrative>
       </div>
 
@@ -48,9 +48,9 @@ export function VaaniConversation() {
         <div ref={listRef} tabIndex={0} role="region" aria-label={`${c.name} transcript`} className="max-h-[30rem] overflow-y-auto lg:h-0 lg:max-h-none lg:min-h-full overscroll-contain p-4 outline-offset-[-3px] sm:p-6">
           <ol className="space-y-4">
             {c.turns.map((t, i) => (
-              <li key={`${c.code}-${i}`} className={`max-w-[36rem] border-l-2 pl-4 ${t.who === "vaani" ? "border-teal" : "ml-6 border-line-strong sm:ml-14"}`}>
-                <p className={`text-sm font-medium ${t.who === "vaani" ? "text-teal" : "text-muted"}`}>
-                  {t.who === "vaani" ? "Vaani" : "Customer"}
+              <li key={`${c.code}-${i}`} className={`max-w-[36rem] border-l-2 pl-4 ${t.who === "ojji" ? "border-teal" : "ml-6 border-line-strong sm:ml-14"}`}>
+                <p className={`text-sm font-medium ${t.who === "ojji" ? "text-teal" : "text-muted"}`}>
+                  {t.who === "ojji" ? "Ojji" : "Customer"}
                   {t.note && <span className="ml-2 font-normal text-subtle">{t.note}</span>}
                 </p>
                 <p lang={c.code} className="mt-0.5 leading-relaxed">{t.text}</p>
@@ -59,7 +59,7 @@ export function VaaniConversation() {
             ))}
           </ol>
         </div>
-        <aside aria-label="What Vaani recorded" className="border-t border-line bg-canvas p-4 sm:p-6 lg:border-l lg:border-t-0">
+        <aside aria-label="What Ojji recorded" className="border-t border-line bg-canvas p-4 sm:p-6 lg:border-l lg:border-t-0">
           <h3 className="font-display font-semibold">What your team receives</h3>
           <p className="mt-1 text-sm text-muted">{c.product}, {c.name}</p>
           <dl className="mt-4 divide-y divide-line border-y border-line text-sm">
@@ -70,7 +70,7 @@ export function VaaniConversation() {
               </div>
             ))}
           </dl>
-          <p className="mt-4 text-sm leading-relaxed text-muted">A loan specialist picks up here. Vaani does not approve, price or promise a loan.</p>
+          <p className="mt-4 text-sm leading-relaxed text-muted">A loan specialist picks up here. Ojji does not approve, price or promise a loan.</p>
         </aside>
       </div>
     </div>

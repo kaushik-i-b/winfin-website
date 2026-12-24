@@ -12,7 +12,7 @@ const pages: [path: string, priority: number][] = [
   ["/products/", 0.9],
   ["/saakshi/", 0.9],
   ["/saakshi/pilot/", 0.8],
-  ["/vaani/", 0.9],
+  ["/ojji/", 0.9],
   ["/nexus/", 0.8],
   ["/industries/", 0.8],
   ...industries.map((x): [string, number] => [`/industries/${x.slug}/`, 0.8]),

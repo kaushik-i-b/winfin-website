@@ -1,7 +1,7 @@
 import { basePath } from "@/lib/site";
 
 /** A real product screen, served as AVIF with a WebP fallback at two sizes. */
-export function ProductShot({ name, alt, caption }: { name: "vaani-call-studio" | "vaani-audit-explorer"; alt: string; caption: string }) {
+export function ProductShot({ name, alt, caption }: { name: "ojji-call-studio" | "ojji-audit-explorer"; alt: string; caption: string }) {
   const src = (w: number, ext: string) => `${basePath}/product/${name}-${w}.${ext}`;
   const set = (ext: string) => `${src(800, ext)} 800w, ${src(1600, ext)} 1600w`;
   const sizes = "(min-width: 1240px) 1176px, 94vw";

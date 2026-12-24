@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Product Brochures | Winfin Technologies",
-  description: "Short, printable summaries of Saakshi, Vaani and Winfin Nexus, with the current status of each capability. Save as PDF from your browser.",
+  description: "Short, printable summaries of Saakshi, Ojji and Winfin Nexus, with the current status of each capability. Save as PDF from your browser.",
   path: "/resources/brochures/",
 });
 

@@ -11,8 +11,8 @@ export const metadata = pageMetadata({
 });
 
 const list: [string, string, CapabilityStatus][] = [
-  ["Contact import", "Vaani reads a CSV file with consent evidence, removes duplicates and applies the opt-out list.", "built"],
-  ["Report and audit export", "Vaani exports call reports as JSON, CSV and PDF, and audit events as JSON and CSV.", "built"],
+  ["Contact import", "Ojji reads a CSV file with consent evidence, removes duplicates and applies the opt-out list.", "built"],
+  ["Report and audit export", "Ojji exports call reports as JSON, CSV and PDF, and audit events as JSON and CSV.", "built"],
   ["Speech services", "Adapters for Sarvam and AssemblyAI.", "unverified"],
   ["Language models", "Adapters for OpenAI and Google Gemini. Both are optional.", "unverified"],
   ["Telephony", "An adapter for Exotel’s two-way audio streaming, limited to approved test numbers.", "unverified"],
@@ -20,7 +20,7 @@ const list: [string, string, CapabilityStatus][] = [
   ["CRM", "Leads in, outcomes out.", "planned"],
   ["Loan origination and management", "Loan references, instalments and status.", "planned"],
   ["Accounting", "Vendor invoices and reconciliation exceptions.", "planned"],
-  ["Between Winfin products", "Shared customer, loan and case references across Saakshi, Vaani and Nexus.", "planned"],
+  ["Between Winfin products", "Shared customer, loan and case references across Saakshi, Ojji and Nexus.", "planned"],
 ];
 
 export default function IntegrationPage() {
@@ -37,7 +37,7 @@ export default function IntegrationPage() {
         <div className="mt-8"><Ledger rows={[
           { term: "Use the reference you already have", detail: "Loan and customer numbers stay the common key, so nothing needs renumbering." },
           { term: "Take the least data that works", detail: "Each connection lists the fields it reads and why it needs them." },
-          { term: "Fail in the open", detail: "In Vaani, if a real provider is missing the call is refused and the reason shown. It never switches quietly to a simulation." },
+          { term: "Fail in the open", detail: "In Ojji, if a real provider is missing the call is refused and the reason shown. It never switches quietly to a simulation." },
           { term: "Write back carefully", detail: "Changes to your records would wait for approval, and carry the approver’s name." },
         ]} /></div>
       </Section>

@@ -11,8 +11,8 @@ export const metadata = pageMetadata({
 
 const models = [
   { name: "Shared cloud", suits: "Demonstrations and pilots with synthetic or approved sample data", who: "Winfin operates it", status: "Planned as a service", limit: "Your data sits beside other organisations’ data, separated by software." },
-  { name: "Private cloud", suits: "Institutions that need their own environment in a region they choose", who: "Shared, as agreed", status: "Documented for Vaani, not yet run for a customer", limit: "Hosting cost and access for support need to be agreed." },
-  { name: "Your own servers", suits: "Policies that rule out external hosting", who: "Your team, with our support", status: "Partly possible for Vaani", limit: "Speech and language services are external today, so text or audio would leave your network. Self-hosted models are planned." },
+  { name: "Private cloud", suits: "Institutions that need their own environment in a region they choose", who: "Shared, as agreed", status: "Documented for Ojji, not yet run for a customer", limit: "Hosting cost and access for support need to be agreed." },
+  { name: "Your own servers", suits: "Policies that rule out external hosting", who: "Your team, with our support", status: "Partly possible for Ojji", limit: "Speech and language services are external today, so text or audio would leave your network. Self-hosted models are planned." },
 ];
 
 export default function DeploymentPage() {

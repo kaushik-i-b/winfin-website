@@ -11,12 +11,12 @@ export const metadata = pageMetadata({
 });
 
 const rows: { term: string; today: string; target: string }[] = [
-  { term: "API-first", today: "Vaani’s console uses the same documented API that an integration would.", target: "Public, versioned APIs for all three products." },
-  { term: "Modular deployment", today: "Vaani’s calculation, compliance, audit and voice code are separate packages in one deployable service.", target: "Modules switched on individually across Nexus." },
-  { term: "Event-driven workflows", today: "Vaani emits a typed event for every step of a call.", target: "Workflows that start from events in any product." },
+  { term: "API-first", today: "Ojji’s console uses the same documented API that an integration would.", target: "Public, versioned APIs for all three products." },
+  { term: "Modular deployment", today: "Ojji’s calculation, compliance, audit and voice code are separate packages in one deployable service.", target: "Modules switched on individually across Nexus." },
+  { term: "Event-driven workflows", today: "Ojji emits a typed event for every step of a call.", target: "Workflows that start from events in any product." },
   { term: "AI orchestration", today: "A fixed state machine controls the call. The model only proposes wording.", target: "Agents with approved tools, records and spending limits." },
-  { term: "People in the loop", today: "Vaani hands over to a person by callback. Operators can stop a live session.", target: "Maker-checker approval for any action with consequences." },
-  { term: "Observability", today: "Metrics, tracing hooks, structured logs and a cost view in Vaani.", target: "One operations view across products." },
+  { term: "People in the loop", today: "Ojji hands over to a person by callback. Operators can stop a live session.", target: "Maker-checker approval for any action with consequences." },
+  { term: "Observability", today: "Metrics, tracing hooks, structured logs and a cost view in Ojji.", target: "One operations view across products." },
   { term: "Existing systems", today: "Contact import from file. Exports in JSON, CSV and PDF.", target: "Connectors for CRM, loan and accounting systems." },
 ];
 
@@ -32,14 +32,14 @@ export default function TechnologyPage() {
     <>
       <PageHeader breadcrumbs={<Breadcrumbs items={[{ name: "Technology", path: "/technology/" }]} />} title="Engineered so you can check our work." lede={<p>Financial software has to explain itself. We separate what a model may say from what the system is allowed to do, and record both.</p>} />
       <Section labelledBy="path-heading">
-        <SectionHead id="path-heading" title="One sentence, step by step."><p>This is what happens in Vaani between a customer’s question and the reply they hear.</p></SectionHead>
+        <SectionHead id="path-heading" title="One sentence, step by step."><p>This is what happens in Ojji between a customer’s question and the reply they hear.</p></SectionHead>
         <div className="mt-10"><SentencePath /></div>
       </Section>
       <Section tone="surface" labelledBy="arch-heading">
-        <SectionHead id="arch-heading" title="What is verified, and what is the target."><p>The left column describes Vaani’s code as it is. The right column is the architecture we are building towards.</p></SectionHead>
+        <SectionHead id="arch-heading" title="What is verified, and what is the target."><p>The left column describes Ojji’s code as it is. The right column is the architecture we are building towards.</p></SectionHead>
         <div className="mt-8 overflow-x-auto" tabIndex={0} role="region" aria-label="Verified and target architecture">
           <table className="w-full min-w-[42rem] text-left">
-            <thead className="border-b-2 border-ink"><tr><td className="w-48" /><th scope="col" className="py-3 pr-8 font-display font-semibold"><span className="inline-flex items-center gap-2"><Marker level="full" />Verified in Vaani</span></th><th scope="col" className="py-3 font-display font-semibold"><span className="inline-flex items-center gap-2"><Marker level="none" />Target for all products</span></th></tr></thead>
+            <thead className="border-b-2 border-ink"><tr><td className="w-48" /><th scope="col" className="py-3 pr-8 font-display font-semibold"><span className="inline-flex items-center gap-2"><Marker level="full" />Verified in Ojji</span></th><th scope="col" className="py-3 font-display font-semibold"><span className="inline-flex items-center gap-2"><Marker level="none" />Target for all products</span></th></tr></thead>
             <tbody>{rows.map((r) => <tr key={r.term} className="border-b border-line align-top"><th scope="row" className="py-4 pr-6 font-medium">{r.term}</th><td className="py-4 pr-8 text-muted">{r.today}</td><td className="py-4 text-muted">{r.target}</td></tr>)}</tbody>
           </table>
         </div>

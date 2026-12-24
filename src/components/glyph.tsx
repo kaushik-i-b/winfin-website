@@ -11,7 +11,7 @@ const paths: Record<ProductId, React.ReactNode> = {
     </>
   ),
   // A voice, as bars.
-  vaani: (
+  ojji: (
     <>
       <path d="M3 9h3.4L5 15H1.6z" opacity=".5" />
       <path d="M8.4 4h3.4L8.2 20H4.8z" transform="translate(1.4)" />
@@ -38,7 +38,7 @@ const paths: Record<ProductId, React.ReactNode> = {
 
 const colour: Record<ProductId, [light: string, dark: string]> = {
   saakshi: ["text-accent", "text-accent-on-navy"],
-  vaani: ["text-teal", "text-teal-on-navy"],
+  ojji: ["text-teal", "text-teal-on-navy"],
   nexus: ["text-ink", "text-white"],
   oppuna: ["text-lavender", "text-lavender"],
 };

@@ -33,7 +33,7 @@ export default function AboutPage() {
       <Section labelledBy="why-heading">
         <SectionHead id="why-heading" title="Why we exist">
           <p>Lending in India runs on conversations: a loan explained in Kannada, a promise to pay in Hindi, a difficult recovery call at the end of a month. Those conversations decide how customers are treated, yet they are among the least visible parts of a financial institution.</p>
-          <p className="mt-4">We started there. Saakshi examines what was said. Vaani helps say it properly the first time. Nexus is our plan for the work that follows.</p>
+          <p className="mt-4">We started there. Saakshi examines what was said. Ojji helps say it properly the first time. Nexus is our plan for the work that follows.</p>
         </SectionHead>
       </Section>
       <Section tone="surface" labelledBy="principles-heading">

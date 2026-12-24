@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { VaaniConversation } from "@/components/demo/vaani-conversation";
+import { OjjiConversation } from "@/components/demo/ojji-conversation";
 import { EcosystemMap } from "@/components/ecosystem-map";
 import { Glyph } from "@/components/glyph";
 import { InvestigationExample } from "@/components/investigation-example";
@@ -29,9 +29,9 @@ const stages = [
 ];
 
 const trust: [string, string, ControlStatus][] = [
-  ["Tamper-evident audit record", "Vaani", "implemented"],
-  ["Role-based access", "Vaani", "implemented"],
-  ["Organisation-level data isolation", "Vaani", "implemented"],
+  ["Tamper-evident audit record", "Ojji", "implemented"],
+  ["Role-based access", "Ojji", "implemented"],
+  ["Organisation-level data isolation", "Ojji", "implemented"],
   ["Automated retention and deletion", "All products", "planned"],
   ["Private cloud hosting", "All products", "deployment"],
 ];
@@ -82,7 +82,7 @@ export default function Home() {
           ))}
         </div>
         <p className="mt-6 max-w-[80ch] leading-relaxed text-muted">
-          The products work separately today. Data shared between Saakshi, Vaani and Nexus is a design goal, not a current feature. <Link href="/technology/integration/" className={inlineLink}>See which integrations exist</Link>.
+          The products work separately today. Data shared between Saakshi, Ojji and Nexus is a design goal, not a current feature. <Link href="/technology/integration/" className={inlineLink}>See which integrations exist</Link>.
         </p>
       </Section>
 
@@ -117,21 +117,21 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* D. Vaani */}
-      <Section id="vaani" labelledBy="vaani-heading">
+      {/* D. Ojji */}
+      <Section id="ojji" labelledBy="ojji-heading">
         <div className="grid gap-10 xl:grid-cols-[19rem_1fr] xl:gap-14">
           <div>
-            <p className="inline-flex items-center gap-2.5 font-display text-lg font-semibold"><Glyph id="vaani" />Vaani</p>
-            <h2 id="vaani-heading" className="mt-3 font-display text-[1.75rem] font-medium leading-[1.2] tracking-[-0.012em] sm:text-[2.1rem]">{products.vaani.headline}</h2>
-            <p className="mt-4 max-w-[58ch] leading-relaxed text-muted">This conversation was produced by Vaani’s own engine in simulation. Choose a language to read the call and see what your team would receive.</p>
+            <p className="inline-flex items-center gap-2.5 font-display text-lg font-semibold"><Glyph id="ojji" />Ojji</p>
+            <h2 id="ojji-heading" className="mt-3 font-display text-[1.75rem] font-medium leading-[1.2] tracking-[-0.012em] sm:text-[2.1rem]">{products.ojji.headline}</h2>
+            <p className="mt-4 max-w-[58ch] leading-relaxed text-muted">This conversation was produced by Ojji’s own engine in simulation. Choose a language to read the call and see what your team would receive.</p>
             <dl className="mt-6 space-y-4 border-t border-line pt-5 text-[0.95rem]">
               <div><dt><CapabilityTag status="built" /></dt><dd className="mt-0.5 text-muted">Conversation, calculators, policy checks, call reports</dd></div>
               <div><dt><CapabilityTag status="unverified" /></dt><dd className="mt-0.5 text-muted">Speech, language-model and phone providers</dd></div>
               <div><dt><CapabilityTag status="planned" /></dt><dd className="mt-0.5 text-muted">Live transfer, CRM and loan-system links</dd></div>
             </dl>
-            <TextLink href="/vaani/" className="mt-4 text-accent">Explore Vaani</TextLink>
+            <TextLink href="/ojji/" className="mt-4 text-accent">Explore Ojji</TextLink>
           </div>
-          <div className="min-w-0"><VaaniConversation /></div>
+          <div className="min-w-0"><OjjiConversation /></div>
         </div>
       </Section>
 
@@ -169,12 +169,12 @@ export default function Home() {
       {/* G. Technology */}
       <Section id="technology" tone="surface" labelledBy="technology-heading">
         <SectionHead id="technology-heading" title="AI phrases the sentence. Code checks the facts.">
-          <p>In finance, a fluent wrong answer is worse than no answer. In Vaani, a language model can only help with wording. Figures, rules and consent are handled by ordinary, testable software.</p>
+          <p>In finance, a fluent wrong answer is worse than no answer. In Ojji, a language model can only help with wording. Figures, rules and consent are handled by ordinary, testable software.</p>
         </SectionHead>
         <div className="mt-10"><SentencePath /></div>
         <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h3 className="flex items-center gap-2.5 font-display text-lg font-semibold"><Marker level="full" />In Vaani today</h3>
+            <h3 className="flex items-center gap-2.5 font-display text-lg font-semibold"><Marker level="full" />In Ojji today</h3>
             <ul className="mt-3 divide-y divide-line border-y border-line text-muted">
               {["API-first backend with a separate web console", "Modular packages for speech, conversation, calculation and compliance", "An event for every step of a call, sealed into a hash chain", "Metrics, tracing hooks and structured logs"].map((x) => <li key={x} className="py-3">{x}</li>)}
             </ul>

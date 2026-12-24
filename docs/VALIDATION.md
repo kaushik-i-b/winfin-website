@@ -23,7 +23,7 @@ Lighthouse, simulated mobile:
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Home | 100 | 100 | 100 | 100 | 0.9 s | 0 | 70 ms |
 | Saakshi | 100 | 100 | 100 | 100 | 0.9 s | 0 | 50 ms |
-| Vaani | 99 | 100 | 100 | 100 | 0.9 s | 0 | 140 ms |
+| Ojji | 99 | 100 | 100 | 100 | 0.9 s | 0 | 140 ms |
 | Security & Trust | 99 | 100 | 100 | 100 | 0.9 s | 0 | 100 ms |
 | Request a demo | 100 | 100 | 100 | 100 | 0.8 s | 0 | 40 ms |
 
@@ -39,9 +39,9 @@ Lighthouse, simulated mobile:
 
 | Capability | Evidence | Label on the site |
 | --- | --- | --- |
-| Vaani conversation, calculators, policy checks, audit record, roles, data isolation | Code reviewed. All 399 tests passed on 24 December 2026, including database integration tests | Built / Implemented |
-| Vaani speech, language-model and phone providers | Adapters and contract tests only | Built, not yet live-tested |
-| Vaani live transfer, CRM and loan-system links, automatic deletion | Not in the code | Planned |
+| Ojji conversation, calculators, policy checks, audit record, roles, data isolation | Code reviewed. All 399 tests passed on 24 December 2026, including database integration tests | Built / Implemented |
+| Ojji speech, language-model and phone providers | Adapters and contract tests only | Built, not yet live-tested |
+| Ojji live transfer, CRM and loan-system links, automatic deletion | Not in the code | Planned |
 | Saakshi, all features | No repository was available to check | Pilot scope or Planned |
 | Winfin Nexus, all modules | Product overview document only | Planned |
 | Oppuna availability | Existing site content and store link | Available |
@@ -54,13 +54,13 @@ Lighthouse, simulated mobile:
 - **Fonts moved into the repository,** so neither builds nor visitors contact a font service.
 - **Status is data.** One file defines the labels, and pages read from it.
 - **Existing URLs kept.** `/services/` is now implementation services for product customers. Old `?topic=` form links still work.
-- **Real product screens** are used only for Vaani, where they exist.
+- **Real product screens** are used only for Ojji, where they exist.
 - **Brochures are printable pages,** so they can't drift from the site.
 
 ## Open items
 
 1. Set `CONTACT_ENDPOINT` to receive enquiries without the visitor's email app.
 2. Legal review of the privacy policy and terms, including the registered entity name and address.
-3. Native-speaker review of the Vaani conversations.
+3. Native-speaker review of the Ojji conversations.
 4. Confirm Saakshi's status against its code, then update `products.ts`.
 5. Founder anonymity outside the website: repository ownership, commit history, domain registration and the app store listing.

@@ -11,13 +11,13 @@ export const metadata = pageMetadata({
 
 const uses = [
   { term: "Speech to text", detail: "Turning calls into timestamped text. Accuracy varies with language, accent and line quality, so it is measured on your own recordings.", aside: <CapabilityTag status="unverified" /> },
-  { term: "Understanding a reply", detail: "Vaani reads amounts, dates and intent from mixed-language speech using rules written for Indian lending.", aside: <CapabilityTag status="built" /> },
+  { term: "Understanding a reply", detail: "Ojji reads amounts, dates and intent from mixed-language speech using rules written for Indian lending.", aside: <CapabilityTag status="built" /> },
   { term: "Phrasing a sentence", detail: "A language model can word flexible replies. If it fails or is slow, approved wording is used instead.", aside: <CapabilityTag status="unverified" /> },
   { term: "Marking a passage", detail: "Saakshi’s conduct flags, guided by your own policy.", aside: <CapabilityTag status="pilot" /> },
   { term: "Investigating an exception", detail: "Nexus agents that gather records and draft an action for approval.", aside: <CapabilityTag status="planned" /> },
 ];
 const never = [
-  { term: "Approving or pricing a loan", detail: "Credit decisions stay with the lender. Any figure Vaani gives is calculated and described as indicative." },
+  { term: "Approving or pricing a loan", detail: "Credit decisions stay with the lender. Any figure Ojji gives is calculated and described as indicative." },
   { term: "Judging misconduct", detail: "A flag is a reason to listen. The reviewer decides." },
   { term: "Moving money or restricting an account", detail: "No product here takes either action by itself." },
 ];

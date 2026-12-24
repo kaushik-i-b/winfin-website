@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Financial Enterprise Automation Products | Winfin Technologies",
-  description: "Compare Winfin’s products: Saakshi for recovery call monitoring, Vaani for multilingual loan conversations and Nexus for modular financial operations.",
+  description: "Compare Winfin’s products: Saakshi for recovery call monitoring, Ojji for multilingual loan conversations and Nexus for modular financial operations.",
   path: "/products/",
 });
 

@@ -27,6 +27,10 @@ Lighthouse, simulated mobile:
 | Security & Trust | 99 | 100 | 100 | 100 | 0.9 s | 0 | 100 ms |
 | Request a demo | 100 | 100 | 100 | 100 | 0.8 s | 0 | 40 ms |
 
+## Ojji speech AI update, 25 December 2026
+
+Lint, build and link check pass (42 pages). axe found no WCAG A or AA violations on the Ojji page, in light and dark, at 390 and 1440 px, in each language tab. No horizontal scrolling on it from 320 to 1440 px. Lighthouse mobile performance: 95 (97 before; the difference is the Indian-script fonts, 97 KB in total). The home page scrolls sideways at 320 px; it did before this update too.
+
 ## Not tested
 
 - Interaction to Next Paint, which needs real visitors. Total blocking time is the lab stand-in.
@@ -41,6 +45,7 @@ Lighthouse, simulated mobile:
 | --- | --- | --- |
 | Ojji conversation, calculators, policy checks, audit record, roles, data isolation | Code reviewed. All 399 tests passed on 24 December 2026, including database integration tests | Built / Implemented |
 | Ojji speech, language-model and phone providers | Adapters and contract tests only | Built, not yet live-tested |
+| Ojji tone recognition, accent adaptation, own speech models | Not in the code. Self-hosted model slots are reserved and unimplemented (25 December 2026) | Planned |
 | Ojji live transfer, CRM and loan-system links, automatic deletion | Not in the code | Planned |
 | Saakshi, all features | No repository was available to check | Pilot scope or Planned |
 | Winfin Nexus, all modules | Product overview document only | Planned |
@@ -61,6 +66,6 @@ Lighthouse, simulated mobile:
 
 1. Set `CONTACT_ENDPOINT` to receive enquiries without the visitor's email app.
 2. Legal review of the privacy policy and terms, including the registered entity name and address.
-3. Native-speaker review of the Ojji conversations.
+3. Native-speaker review of the Ojji conversations, including the comparison and servicing examples in `src/lib/ojji.ts`.
 4. Confirm Saakshi's status against its code, then update `products.ts`.
 5. Founder anonymity outside the website: repository ownership, commit history, domain registration and the app store listing.

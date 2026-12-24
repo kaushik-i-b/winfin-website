@@ -5,6 +5,9 @@
    Every component uses these names, never raw hex values.
 ------------------------------------------------------------------- */
 @theme {
+  /* Room for the seven-step speech diagram */
+  --breakpoint-wide: 73.75rem;
+
   /* Surfaces */
   --color-canvas: #f8fafc; /* pearl */
   --color-surface: #ffffff;
@@ -60,7 +63,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-devanagari), var(--font-kannada), var(--font-gujarati), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
@@ -190,6 +193,11 @@ p {
   .draw-line {
     animation: draw-line 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
+
+  /* New content settling in after a tab change. */
+  .settle {
+    animation: settle 0.28s ease-out both;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -213,6 +221,12 @@ p {
   45%,
   55% {
     transform: scale(1);
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
   }
 }
 @keyframes draw-line {

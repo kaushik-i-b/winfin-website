@@ -24,6 +24,7 @@ export const site = {
 export const allowIndexing = process.env.ALLOW_INDEXING === "true";
 
 export const demoHref = "/request-demo/";
+export const partnerHref = `${demoHref}?product=ojji&industry=partner`;
 export const demoFor = (product: string) => `${demoHref}?product=${product}`;
 
 export const oppunaLinks = {

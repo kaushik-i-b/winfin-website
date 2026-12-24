@@ -127,7 +127,7 @@ export default function Home() {
             <dl className="mt-6 space-y-4 border-t border-line pt-5 text-[0.95rem]">
               <div><dt><CapabilityTag status="built" /></dt><dd className="mt-0.5 text-muted">Conversation, calculators, policy checks, call reports</dd></div>
               <div><dt><CapabilityTag status="unverified" /></dt><dd className="mt-0.5 text-muted">Speech, language-model and phone providers</dd></div>
-              <div><dt><CapabilityTag status="planned" /></dt><dd className="mt-0.5 text-muted">Live transfer, CRM and loan-system links</dd></div>
+              <div><dt><CapabilityTag status="planned" /></dt><dd className="mt-0.5 text-muted">Our own speech models, live transfer, CRM and loan-system links</dd></div>
             </dl>
             <TextLink href="/ojji/" className="mt-4 text-accent">Explore Ojji</TextLink>
           </div>

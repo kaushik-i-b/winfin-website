@@ -134,7 +134,7 @@ function Marker({ level }: { level: "full" | "half" | "none" }) {
   );
 }
 
-const capLevel: Record<CapabilityStatus, "full" | "half" | "none"> = { built: "full", unverified: "half", pilot: "half", planned: "none" };
+const capLevel: Record<CapabilityStatus, "full" | "half" | "none"> = { built: "full", unverified: "half", partial: "half", pilot: "half", planned: "none" };
 
 export function CapabilityTag({ status, onDark = false }: { status: CapabilityStatus; onDark?: boolean }) {
   return (

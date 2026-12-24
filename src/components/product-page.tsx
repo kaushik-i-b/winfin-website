@@ -7,7 +7,7 @@ import type { CapabilityStatus } from "@/lib/status";
 import { demoFor } from "@/lib/site";
 import { absoluteUrl, orgId } from "@/lib/seo";
 
-export function ProductHeader({ product, title, description, children }: { product: Product; title: string; description: string; children?: React.ReactNode }) {
+export function ProductHeader({ product, title, description, heading, lede, about, children }: { product: Product; title: string; description: string; heading?: React.ReactNode; lede?: React.ReactNode; about?: Record<string, unknown>; children?: React.ReactNode }) {
   return (
     <>
       <JsonLd
@@ -18,13 +18,13 @@ export function ProductHeader({ product, title, description, children }: { produ
           name: title,
           description,
           publisher: { "@id": orgId },
-          about: { "@type": "Thing", name: product.name, description: product.summary },
+          about: about ?? { "@type": "Thing", name: product.name, description: product.summary },
         }}
       />
       <PageHeader
         breadcrumbs={<Breadcrumbs items={[{ name: "Products", path: "/products/" }, { name: product.name, path: product.href }]} />}
-        title={product.headline}
-        lede={<p>{product.summary}</p>}
+        title={heading ?? product.headline}
+        lede={lede ?? <p>{product.summary}</p>}
         aside={
           <dl className="border-l-2 border-line-strong pl-6">
             <dt className="flex items-center gap-3 font-display text-xl font-semibold">
@@ -45,7 +45,7 @@ export function ProductHeader({ product, title, description, children }: { produ
 }
 
 export function CapabilitySection({ product, title, children }: { product: Product; title: string; children: React.ReactNode }) {
-  const used = (["built", "unverified", "pilot", "planned"] as CapabilityStatus[]).filter((s) => product.capabilities.some((c) => c.status === s));
+  const used = (["built", "unverified", "partial", "pilot", "planned"] as CapabilityStatus[]).filter((s) => product.capabilities.some((c) => c.status === s));
   return (
     <Section id="capabilities" tone="surface" labelledBy="capabilities-heading">
       <SectionHead id="capabilities-heading" title={title}>{children}</SectionHead>
@@ -57,7 +57,7 @@ export function CapabilitySection({ product, title, children }: { product: Produ
   );
 }
 
-export function EnquiryBand({ title, body, product }: { title: string; body: string; product?: string }) {
+export function EnquiryBand({ title, body, product, secondary = { href: "/contact/", label: "Contact us" } }: { title: string; body: string; product?: string; secondary?: { href: string; label: string } }) {
   return (
     <Section tone="navy" labelledBy="enquiry-heading" className="grid items-end gap-8 lg:grid-cols-[1.4fr_1fr]">
       <div>
@@ -66,7 +66,7 @@ export function EnquiryBand({ title, body, product }: { title: string; body: str
       </div>
       <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
         <ButtonLink href={product ? demoFor(product) : "/request-demo/"}>Request a demo</ButtonLink>
-        <ButtonLink href="/contact/" variant="onNavy">Contact us</ButtonLink>
+        <ButtonLink href={secondary.href} variant="onNavy">{secondary.label}</ButtonLink>
       </div>
     </Section>
   );

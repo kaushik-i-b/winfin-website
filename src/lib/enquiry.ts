@@ -26,6 +26,11 @@ export function productFromParam(p: string | null): string {
   return (p && map[p]) || "";
 }
 
+/** Accepts ?industry=partner, used by the "Partner with Winfin" links. */
+export function industryFromParam(p: string | null): string {
+  return p === "partner" ? "Financial technology partner" : "";
+}
+
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function validate(v: Values): Errors {

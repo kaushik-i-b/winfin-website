@@ -1,7 +1,8 @@
 import { Breadcrumbs } from "./breadcrumbs";
 import { Glyph } from "./glyph";
 import { JsonLd } from "./json-ld";
-import { ButtonLink, CapabilityTag, Ledger, PageHeader, ProductStatusTag, Section, SectionHead, StatusKey } from "./ui";
+import { ButtonLink, CapabilityTag, Ledger, PageHeader, ProductStatusTag, Section, SectionHead, SmartLink, StatusKey } from "./ui";
+import { insights } from "@/lib/insights";
 import type { Product } from "@/lib/products";
 import type { CapabilityStatus } from "@/lib/status";
 import { demoFor } from "@/lib/site";
@@ -53,6 +54,26 @@ export function CapabilitySection({ product, title, children }: { product: Produ
         <Ledger rows={product.capabilities.map((c) => ({ term: c.title, detail: c.body, aside: <CapabilityTag status={c.status} /> }))} />
       </div>
       <div className="mt-8 max-w-4xl"><StatusKey show={used} /></div>
+    </Section>
+  );
+}
+
+/** Articles and pages on the same problem, so readers and search engines can follow the topic. */
+export function RelatedReading({ product, links = [] }: { product: Product; links?: { href: string; label: string; note: string }[] }) {
+  const items = [...insights.filter((a) => a.product === product.id).map((a) => ({ href: `/resources/insights/${a.slug}/`, label: a.title, note: a.description })), ...links];
+  return (
+    <Section id="reading" labelledBy="reading-heading">
+      <div className="grid gap-6 lg:grid-cols-[1fr_1.9fr] lg:gap-16">
+        <h2 id="reading-heading" className="font-display text-[1.75rem] font-medium leading-[1.2] sm:text-[2.2rem]">Useful reading</h2>
+        <ul className="border-t border-line">
+          {items.map((x) => (
+            <li key={x.href} className="border-b border-line py-5">
+              <SmartLink href={x.href} className="font-display text-[1.0625rem] font-semibold underline-offset-4 hover:text-accent hover:underline">{x.label}</SmartLink>
+              <p className="mt-1 max-w-[64ch] leading-relaxed text-muted">{x.note}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </Section>
   );
 }

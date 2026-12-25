@@ -31,6 +31,10 @@ Lighthouse, simulated mobile:
 
 Lint, build and link check pass (42 pages). axe found no WCAG A or AA violations on the Ojji page, in light and dark, at 390 and 1440 px, in each language tab. No horizontal scrolling on it from 320 to 1440 px. Lighthouse mobile performance: 95 (97 before; the difference is the Indian-script fonts, 97 KB in total). The home page scrolls sideways at 320 px; it did before this update too.
 
+## Product page SEO, 25 December 2026
+
+45 pages, no duplicate titles or descriptions. axe found no WCAG A or AA violations on the three product pages, the insights list and three new articles at 320, 390, 820 and 1440 px, light and dark. Lighthouse mobile performance 95 to 97, SEO 100. RBI statements were checked against RBI/2026-27/230 and RBI/2026-27/223; review them if RBI amends either.
+
 ## Not tested
 
 - Interaction to Next Paint, which needs real visitors. Total blocking time is the lab stand-in.

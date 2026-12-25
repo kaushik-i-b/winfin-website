@@ -45,5 +45,23 @@ export function pageMetadata({ title, description, path, image = defaultImage }:
   };
 }
 
+/** SoftwareApplication data. No price, rating or availability is stated, because there is none to state. */
+export function softwareData({ name, path, image, description, category, features, audience }: { name: string; path: string; image: string; description: string; category: string; features?: string[]; audience: string }) {
+  return {
+    "@type": "SoftwareApplication",
+    name,
+    applicationCategory: "BusinessApplication",
+    applicationSubCategory: category,
+    operatingSystem: "Web",
+    url: absoluteUrl(path),
+    image: absoluteUrl(image),
+    description,
+    creativeWorkStatus: "In development",
+    ...(features?.length && { featureList: features }),
+    audience: { "@type": "BusinessAudience", audienceType: audience },
+    publisher: { "@id": orgId },
+  };
+}
+
 export const orgId = `${absoluteUrl("/")}#organization`;
 export const websiteId = `${absoluteUrl("/")}#website`;

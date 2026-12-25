@@ -1,10 +1,96 @@
-export type Block = { h?: string; p: string };
-export type Insight = { slug: string; title: string; metaTitle: string; description: string; published: string; topic: string; blocks: Block[] };
+import type { ProductId } from "./products";
+
+export type Block = { h?: string; p?: string; list?: string[]; rows?: [term: string, detail: string][] };
+export type Insight = { slug: string; product: ProductId; sources?: { label: string; href: string }[]; title: string; metaTitle: string; description: string; published: string; topic: string; blocks: Block[] };
 
 /** Articles come from our own engineering work. No outside statistics without a source. */
 export const insights: Insight[] = [
   {
+    slug: "rbi-recovery-call-recording-rules-2027",
+    product: "saakshi",
+    title: "RBI’s recovery call rules from 1 January 2027: what your call review needs",
+    metaTitle: "RBI Recovery Call Recording Rules 2027: A Review Guide",
+    description: "From 1 January 2027, RBI requires recovery calls to be recorded and kept for six months. What the directions say, and what lenders should check in calls.",
+    published: "2026-12-25",
+    topic: "Recovery",
+    sources: [
+      { label: "RBI press release, 6 August 2026", href: "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63305" },
+      { label: "RBI directions for NBFCs (RBI/2026-27/230)", href: "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13672&Mode=0" },
+      { label: "RBI directions for commercial banks (RBI/2026-27/223)", href: "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13665&Mode=0" },
+    ],
+    blocks: [
+      { p: "On 6 August 2026 the Reserve Bank of India issued a set of amendment directions on how lenders recover loans and use recovery agents. They take effect on 1 January 2027, with separate versions for NBFCs, banks and other lenders. The paragraph numbers below give the NBFC version first, then the one for commercial banks." },
+      { h: "What the directions say about calls", rows: [
+        ["Keep a call log", "Document the time and number of recovery calls to a borrower or guarantor (100P, 454P)."],
+        ["Record the call", "Keep a recording of what was said, on calls you make and on calls borrowers make to the number you gave them (100P, 454P)."],
+        ["Keep it for six months", "Six months from the date of the call. If the matter is in court, until it is decided (100P, 454P)."],
+        ["Tell the borrower", "Take precautions such as saying the conversation is being recorded (100P, 454P)."],
+        ["Call within hours", "Between 8 am and 7 pm, unless the borrower expressly asks for or allows another time (100Y, 454Y)."],
+      ] },
+      { h: "Your own staff are covered too", p: "The conduct rules apply to a lender’s employees who do recovery work, as well as to agents from an outside agency. The NBFC version leaves out some types, such as core investment companies and NBFCs with no customer interface." },
+      { h: "What counts as a harsh practice", p: "Both versions list practices that are treated as harsh (100Z, 454Z). Several can happen on a phone call:", list: ["Threatening or abusive language", "Threatening or anonymous calls", "Calling too often, or outside the permitted hours", "Harassing the borrower, or their relatives, referees, friends or colleagues", "False or misleading statements about the debt or what follows non-payment"] },
+      { h: "Recording is the easy half", p: "The directions also expect lenders to monitor recovery agencies and to review how that is working (100V and 100W, 454V and 454W). Six months of recordings that nobody has checked won’t tell you which calls were a problem. A borrower’s complaint may be the first time anyone listens." },
+      { h: "Five checks to run this week", list: ["Can you find every recording for one loan account in a few minutes?", "Are calls from borrowers recorded, or only the ones you make?", "Do agency recordings reach you, or stay on the agency’s system?", "Does every call include the line that it is being recorded?", "When a reviewer finds a problem, is the decision kept with the recording?"] },
+      { h: "Where software helps, and where it doesn’t", p: "Software can transcribe calls, compare call times with your permitted hours and mark passages worth hearing. It can’t decide that a rule was broken. That needs a person who has read the lines around it and played the audio." },
+      { p: "This is a plain-language summary, not legal advice. Read the directions that apply to your institution, and ask your compliance team before changing a process." },
+    ],
+  },
+  {
+    slug: "test-a-hindi-or-kannada-voice-bot",
+    product: "ojji",
+    title: "Eight sentences to test any Hindi or Kannada voice bot",
+    metaTitle: "How to Test a Hindi or Kannada Voice Bot for Lending | Winfin",
+    description: "Try these everyday Hindi, Kannada and English sentences on any voice AI for banks or NBFCs. Each one checks something customers do on loan calls.",
+    published: "2026-12-25",
+    topic: "Lending",
+    blocks: [
+      { p: "Voice AI demos usually go well, because the person speaking is trying to be understood. Customers aren’t. They hurry, change the amount and mix languages. These sentences bring some of that into a demo." },
+      { h: "Amounts", rows: [
+        ["“डेढ़ लाख चाहिए था”", "Hindi. डेढ़ means one and a half. The record should show ₹1,50,000."],
+        ["“ಒಂದೂವರೆ ಲಕ್ಷ ಬೇಕಿತ್ತು”", "Kannada for the same amount. Check the figure on screen, not just the reply."],
+      ] },
+      { h: "Changing their mind", rows: [
+        ["“ढाई लाख... नहीं नहीं, साढ़े तीन लाख चाहिए”", "Hindi. The second amount, ₹3,50,000, is the one that counts."],
+        ["“ಐದು ಲಕ್ಷ ಅಲ್ಲ, ಹದಿನೈದು ಲಕ್ಷ ಬೇಕಿತ್ತು”", "Kannada. Not five lakh, fifteen. Ask whether the system keeps a note of the correction."],
+      ] },
+      { h: "Saying “not now” without saying no", rows: [
+        ["“अभी नहीं, कल शाम को फोन करना”", "Hindi. The customer is busy, not refusing. It should offer a call tomorrow evening."],
+        ["“ಈಗ ಆಗಲ್ಲ, ನಾಳೆ ಸಂಜೆ call ಮಾಡಿ”", "The same in Kannada, with an English word in the middle."],
+      ] },
+      { h: "Pushing back", rows: [
+        ["“rate ज़्यादा है, दूसरा बैंक 10.5% दे रहा है”", "Hindi. Two facts in one line. Watch what happens next: the bot must not invent a matching rate."],
+        ["“Your rate is too high yaar, other bank is offering 10.5%”", "The same in Indian English."],
+      ] },
+      { h: "Then make it harder", list: ["Say the sentences from a moving auto or a busy branch.", "Ask colleagues from different districts to say the same line.", "Interrupt the bot halfway through its answer.", "Ask to speak to a person, and see what really happens.", "Read out a made-up OTP, then ask to see what was stored."] },
+      { h: "Score the meaning, not the voice", p: "A pleasant voice is easy to like. What matters is whether the right amount, date and intent reached the record. Ask to see the data after each sentence. If a vendor can’t show it, that is an answer too." },
+      { p: "We use sentences like these on Ojji, our own voice AI in development. The Ojji page shows what its engine understood, line by line. Those tests used text, not live phone calls." },
+    ],
+  },
+  {
+    slug: "nbfc-erp-los-lms-difference",
+    product: "nexus",
+    title: "NBFC ERP, LOS and LMS: what each one does",
+    metaTitle: "NBFC ERP vs LOS vs LMS: What Each System Does | Winfin",
+    description: "NBFC ERP, loan origination and loan management software are often sold under one name. What each covers, where they overlap and how to decide what you need.",
+    published: "2026-12-25",
+    topic: "Operations",
+    blocks: [
+      { p: "Search for NBFC ERP software and you will find very different products under the same name. Some manage loans. Some run the company that makes the loans. Knowing which is which can save you a long demo." },
+      { h: "Three systems, three jobs", rows: [
+        ["Loan origination (LOS)", "Takes an application to a decision: documents, checks, credit rules, approval and disbursal."],
+        ["Loan management (LMS)", "Runs the loan after disbursal: schedules, interest, receipts, overdue accounts and closure."],
+        ["ERP", "Runs the company: ledger, payables, purchasing, vendors, assets, people and budgets."],
+      ] },
+      { h: "Why the names blur", p: "Some vendors sell origination, loan management and accounting together and call the bundle an NBFC ERP. That can suit a new lender. An established one may already have a loan system and an accounting package, with the trouble lying between them." },
+      { h: "Signs the gap is the problem", list: ["Staff copy figures from the loan system into spreadsheets for a weekly review.", "Collection agency invoices can’t be matched to the accounts worked.", "Approvals travel by email, and nobody can show who agreed to what.", "A missed branch target is explained a month later, by hand."] },
+      { h: "Replace, or add a layer?", p: "Replace a core system when it is wrong: it miscalculates, can’t support your products or has lost its vendor. If the systems are sound but don’t talk to each other, a layer above them for approvals, exceptions and reporting is a smaller change. Balances and the ledger stay where they are." },
+      { h: "Questions for any vendor", list: ["Which system will hold the official loan balance?", "What happens to our data if we leave?", "Can we start with one workflow?", "Who can change an approval limit, and is that recorded?", "Which integrations are live today, and which are planned?"] },
+      { p: "Winfin Nexus is our planned take on the layer above. It is at the design stage and is not a loan management system." },
+    ],
+  },
+  {
     slug: "sampling-recovery-calls",
+    product: "saakshi",
     title: "What you miss when you review a sample of recovery calls",
     metaTitle: "Recovery Call Monitoring: What Sampling Misses | Winfin",
     description: "Why random sampling is a weak way to find rare conduct problems in recovery calls, shown with simple arithmetic, and what a better review looks like.",
@@ -21,6 +107,7 @@ export const insights: Insight[] = [
   },
   {
     slug: "language-models-and-loan-figures",
+    product: "ojji",
     title: "Why we don’t let a language model calculate an EMI",
     metaTitle: "AI Voice Agents in Lending: Keep the Maths in Code | Winfin",
     description: "How Ojji separates wording from figures: calculators for EMI, rules for the call and a policy check on each sentence before a customer hears it.",
@@ -36,6 +123,7 @@ export const insights: Insight[] = [
   },
   {
     slug: "what-a-hash-chain-proves",
+    product: "ojji",
     title: "What a tamper-evident log proves, and what it doesn’t",
     metaTitle: "Audit Logs in Financial AI: What a Hash Chain Proves | Winfin",
     description: "A plain-language guide to hash-chained audit logs for risk and compliance teams: what they detect, where they fall short and what to ask a vendor.",

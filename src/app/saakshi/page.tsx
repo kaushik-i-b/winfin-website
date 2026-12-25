@@ -1,15 +1,26 @@
 import Link from "next/link";
 import { SaakshiWorkbench } from "@/components/demo/saakshi-workbench";
 import { FaqList } from "@/components/faq";
-import { CapabilitySection, EnquiryBand, ProductHeader } from "@/components/product-page";
-import { ButtonLink, Ledger, Section, SectionHead, inlineLink } from "@/components/ui";
+import { CapabilitySection, EnquiryBand, ProductHeader, RelatedReading } from "@/components/product-page";
+import { ButtonLink, Ledger, Section, SectionHead, SmartLink, inlineLink } from "@/components/ui";
 import { products } from "@/lib/products";
 import { saakshiFaqs } from "@/lib/saakshi";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, softwareData } from "@/lib/seo";
 
-const title = "Recovery Call Monitoring and Review for Lenders | Saakshi";
-const description = "Saakshi is recovery call monitoring software in development for lenders and agencies: transcripts, conduct flags, linked evidence and human review.";
+const title = "Loan Recovery Call Monitoring Software for NBFCs | Saakshi";
+const description = "Recovery call monitoring software, in development for banks, NBFCs and agencies. Transcripts, conduct flags and human review as RBI’s 2027 rules begin.";
 export const metadata = pageMetadata({ title, description, path: "/saakshi/", image: { path: "/og/saakshi.png", alt: "Saakshi by Winfin: see what was said on every recovery call." } });
+
+const software = softwareData({ name: "Saakshi", path: "/saakshi/", image: "/og/saakshi.png", description, category: "Loan recovery call monitoring", audience: "Banks, NBFCs, credit cooperatives and collection agencies" });
+
+// Checked against RBI/2026-27/230 (NBFCs) and RBI/2026-27/223 (commercial banks) on 25 December 2026.
+const rules = [
+  { term: "Recovery calls are recorded", detail: "Pilot scope: upload those recordings in bulk and search them by loan reference." },
+  { term: "Records are kept for six months", detail: "Your calling system stays the record. Saakshi is designed to help you use what is in it." },
+  { term: "Calls stay between 8 am and 7 pm", detail: "Pilot scope: calls outside the hours you configure are marked for review." },
+  { term: "Threats, abuse and harassment are harsh practices", detail: "Pilot scope: passages that may be a problem are marked at the exact moment, for a person to judge." },
+  { term: "Lenders monitor their agencies", detail: "Pilot scope: export reviewed findings and decisions for your own oversight file." },
+];
 
 const review = [
   { term: "A passage is marked", detail: "The flag sits at the exact timestamp, with the reason it was raised." },
@@ -21,7 +32,7 @@ const review = [
 export default function SaakshiPage() {
   return (
     <>
-      <ProductHeader product={products.saakshi} title={title} description={description}>
+      <ProductHeader product={products.saakshi} title={title} description={description} about={software}>
         <ButtonLink href="#demo" variant="secondary">Try the walkthrough</ButtonLink>
       </ProductHeader>
 
@@ -30,6 +41,14 @@ export default function SaakshiPage() {
           <p>Two flags deserve a closer look. One is a false alarm. Read the passages, decide, then open the report your decisions create.</p>
         </SectionHead>
         <div className="mt-8"><SaakshiWorkbench /></div>
+      </Section>
+
+      <Section id="rbi-2027" tone="navy" labelledBy="rbi-heading">
+        <SectionHead id="rbi-heading" title="RBI’s recovery call rules start on 1 January 2027." onDark>
+          <p>New directions set out how banks, NBFCs and other lenders record recovery calls and treat borrowers. Here is what they ask for, and where Saakshi is meant to help.</p>
+        </SectionHead>
+        <div className="mt-10"><Ledger rows={rules} onDark /></div>
+        <p className="mt-6 max-w-[78ch] text-sm leading-relaxed text-on-navy">A summary, not legal advice. Read <SmartLink href="https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63305" className="font-medium text-white underline underline-offset-4">RBI’s announcement</SmartLink> or <SmartLink href="/resources/insights/rbi-recovery-call-recording-rules-2027/" className="font-medium text-white underline underline-offset-4">our plain-language guide</SmartLink>. Saakshi does not make a lender compliant by itself.</p>
       </Section>
 
       <div id="how-it-works">
@@ -54,6 +73,10 @@ export default function SaakshiPage() {
           <FaqList items={saakshiFaqs} />
         </div>
       </Section>
+      <RelatedReading product={products.saakshi} links={[
+        { href: "/industries/nbfcs/", label: "Software for NBFCs", note: "How recovery review and loan conversations fit together at an NBFC." },
+        { href: "/industries/collection-agencies/", label: "For collection agencies", note: "Know what your agents say before your client asks." },
+      ]} />
       <EnquiryBand title="See Saakshi on your own calls." body="We’re speaking with lenders, NBFCs and collection agencies about early pilots on a sample of their recordings." product="saakshi" />
     </>
   );

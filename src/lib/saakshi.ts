@@ -38,6 +38,10 @@ export const saakshiFaqs: Faq[] = [
     a: "Yes, that is a core workflow. Search by loan reference to see the recorded calls on that account, open any marked passages and review them alongside the audio.",
   },
   {
+    q: "Do lenders have to record loan recovery calls?",
+    a: "From 1 January 2027, RBI’s amendment directions require banks, NBFCs and other lenders they cover to keep a recording of recovery calls, for six months in most cases. Check the version that applies to your type of institution. Saakshi reviews recordings you already make. It does not replace your calling or recording system.",
+  },
+  {
     q: "Is Saakshi available to buy today?",
     a: "Not yet. Saakshi is in development and we are talking to lenders, NBFCs and collection agencies about early pilots. There is no general availability or published pricing at this stage.",
   },

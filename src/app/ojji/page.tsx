@@ -1,6 +1,6 @@
 import { OjjiConversation } from "@/components/demo/ojji-conversation";
 import { FaqList } from "@/components/faq";
-import { CapabilitySection, EnquiryBand, ProductHeader } from "@/components/product-page";
+import { CapabilitySection, EnquiryBand, ProductHeader, RelatedReading } from "@/components/product-page";
 import { ProductShot } from "@/components/product-shot";
 import { ServiceConversation } from "@/components/ojji/service-conversation";
 import { SpeechArchitecture } from "@/components/ojji/speech-architecture";
@@ -11,30 +11,19 @@ import { ButtonLink, Ledger, Section, SectionHead } from "@/components/ui";
 import { ojjiFaqs } from "@/lib/faqs";
 import { engineeringDirection, useCases } from "@/lib/ojji";
 import { products } from "@/lib/products";
-import { absoluteUrl, orgId, pageMetadata } from "@/lib/seo";
+import { pageMetadata, softwareData } from "@/lib/seo";
 import { partnerHref } from "@/lib/site";
 
 // Keep claims in line with the implementation status in the Ojji repository.
 
-const title = "Ojji: Indian Conversational AI for Banks and NBFCs | Winfin";
-const description = "Multilingual banking voice AI, in development for India. Ojji is designed for Kannada, Hindi and English as people speak them, with self-hosting as the goal.";
+const title = "Ojji: Multilingual Voice AI for Banks and NBFCs in India";
+const description = "Ojji is Indian conversational AI in development for loan calls. It follows Hindi, Kannada, Gujarati, Marathi and English the way customers speak them.";
 export const metadata = pageMetadata({ title, description, path: "/ojji/", image: { path: "/og/ojji.png", alt: "Ojji by Winfin: built to understand India, designed to speak like India." } });
 
 const software = {
-  "@type": "SoftwareApplication",
-  name: "Ojji",
-  applicationCategory: "BusinessApplication",
-  applicationSubCategory: "Enterprise conversational speech AI",
-  operatingSystem: "Web",
-  url: absoluteUrl("/ojji/"),
-  image: absoluteUrl("/og/ojji.png"),
-  description,
-  creativeWorkStatus: "In development",
-  availableLanguage: ["kn", "hi", "en-IN", "gu", "mr"],
   // Only what the product repository marks as built.
-  featureList: products.ojji.capabilities.filter((c) => c.status === "built").map((c) => c.title),
-  audience: { "@type": "BusinessAudience", audienceType: "Banks, NBFCs, cooperative societies and enterprises" },
-  publisher: { "@id": orgId },
+  ...softwareData({ name: "Ojji", path: "/ojji/", image: "/og/ojji.png", description, category: "Enterprise conversational speech AI", features: products.ojji.capabilities.filter((c) => c.status === "built").map((c) => c.title), audience: "Banks, NBFCs, cooperative societies and enterprises" }),
+  availableLanguage: ["hi", "kn", "gu", "mr", "en-IN"],
 };
 
 const phases = [
@@ -138,6 +127,10 @@ export default function OjjiPage() {
       <Section id="faq" labelledBy="faq-heading">
         <div className="grid gap-8 lg:grid-cols-[1fr_1.9fr] lg:gap-16"><h2 id="faq-heading" className="font-display text-[1.75rem] font-medium leading-[1.2] sm:text-[2.2rem]">Questions about Ojji</h2><FaqList items={ojjiFaqs} /></div>
       </Section>
+      <RelatedReading product={products.ojji} links={[
+        { href: "/technology/ai/", label: "Where we use AI, and where we don’t", note: "Which steps involve a model, and which are ordinary code." },
+        { href: "/industries/banks/", label: "Software for banks", note: "Loan conversations and recovery oversight for banks." },
+      ]} />
       <EnquiryBand title="Hear how Ojji would explain your loan." body="Tell us the product, the languages and the rules your team works to. We’ll prepare a simulation around them." product="ojji" secondary={{ href: partnerHref, label: "Partner with Winfin" }} />
     </>
   );

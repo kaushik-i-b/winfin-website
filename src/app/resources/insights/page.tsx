@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Insights on Recovery, Lending and Trustworthy AI | Winfin",
-  description: "Short, practical articles from Winfin on recovery call review, AI in loan conversations and audit records for financial institutions.",
+  description: "Short, practical articles from Winfin on RBI recovery call rules, voice AI in Indian languages, NBFC systems and audit records.",
   path: "/resources/insights/",
 });
 

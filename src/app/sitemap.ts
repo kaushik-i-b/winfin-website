@@ -6,6 +6,11 @@ import { absoluteUrl } from "@/lib/seo";
 
 /** Update when page content changes meaningfully. */
 const lastModified = "2026-12-24";
+/** Pages that changed after the rest. */
+const changed: Record<string, string> = {
+  ...Object.fromEntries(["/", "/products/", "/saakshi/", "/ojji/", "/nexus/", "/resources/demos/", "/resources/insights/", "/resources/faqs/"].map((p) => [p, "2026-12-25"])),
+  ...Object.fromEntries(insights.map((a) => [`/resources/insights/${a.slug}/`, a.published])),
+};
 
 const pages: [path: string, priority: number][] = [
   ["/", 1],
@@ -43,5 +48,5 @@ const pages: [path: string, priority: number][] = [
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return pages.map(([path, priority]) => ({ url: absoluteUrl(path), lastModified, changeFrequency: "monthly", priority }));
+  return pages.map(([path, priority]) => ({ url: absoluteUrl(path), lastModified: changed[path] ?? lastModified, changeFrequency: "monthly", priority }));
 }
